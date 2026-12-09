@@ -1,0 +1,143 @@
+﻿import { describe, expect, it } from 'vitest'
+import { content } from './content'
+import { validateData } from './lib/skillMap'
+import type { SiteData } from './types'
+
+const langs = ['en', 'th'] as const
+
+const textOf = (root: unknown): string[] => {
+  const out: string[] = []
+  const walk = (v: unknown) => {
+    if (typeof v === 'string') out.push(v)
+    else if (typeof v === 'function') out.push(String((v as (...a: unknown[]) => unknown)(2, 'X')))
+    else if (Array.isArray(v)) v.forEach(walk)
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+  }
+  walk(root)
+  return out
+}
+
+const HEADLINE = {
+  en: 'I like to see the whole system first, then fix it one piece at a time',
+  th: 'ผมชอบมองระบบให้เห็นทั้งภาพ แล้วค่อยลงไปแก้ทีละจุด',
+}
+const BANNED_CLAIM = {
+  en: /\b(prizes?|awards?|ranks?|ranked|won|win|winner|champions?|places?)\b/i,
+  th: /รางวัล|อันดับ|ชนะ|แชมป์/,
+}
+
+describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
+  const data: SiteData = content[lang]
+
+  it('declares its own language', () => {
+    expect(data.lang).toBe(lang)
+  })
+
+  it('passes the skill-map validation', () => {
+    expect(validateData(data)).toEqual([])
+  })
+
+  it('keeps Linux, Bash and Burp Suite as the only self-taught skills', () => {
+    const names = data.skills.filter((s) => s.selfTaught).map((s) => s.name)
+    expect(names).toEqual(['Linux', 'Bash', 'Burp Suite'])
+  })
+
+  it('lists CI/CD with GitHub Actions as a DevOps skill that came from SignLearn', () => {
+    const s = data.skills.find((x) => x.id === 'github-actions')!
+    expect(s.name).toBe('CI/CD (GitHub Actions)')
+    expect(s.group).toBe('devops')
+    expect(s.sources).toEqual(['signlearn'])
+  })
+
+  it('does not list AWS as a skill', () => {
+    expect(data.skills.some((s) => /aws/i.test(s.name))).toBe(false)
+  })
+
+  it('has the exact contact links and no phone number', () => {
+    const hrefs = data.contacts.map((c) => c.href)
+    expect(hrefs).toContain('mailto:sirunpatfn@gmail.com')
+    expect(hrefs).toContain('https://github.com/sirunpat-colla')
+    expect(hrefs).toContain('https://www.linkedin.com/in/sirunpat-boonma-97060b454/')
+    expect(hrefs.some((h) => h.startsWith('tel:'))).toBe(false)
+  })
+
+  it('shows GPAX 3.27 and expected graduation 2028', () => {
+    expect(data.education.gpax).toBe('3.27')
+    expect(data.education.expected).toContain('2028')
+  })
+
+  it('uses the agreed headline', () => {
+    expect(data.headline).toBe(HEADLINE[lang])
+  })
+
+  it('contains no emoji in any text, including interface strings', () => {
+    const emoji = /\p{Extended_Pictographic}/u
+    expect(textOf(data).filter((t) => emoji.test(t))).toEqual([])
+  })
+
+  it('has no empty text anywhere, including interface strings', () => {
+    expect(textOf(data).filter((t) => t.trim() === '')).toEqual([])
+  })
+
+  it('gives every project a team note and no personal role claim', () => {
+    for (const p of data.projects) expect(p.teamNote.trim()).not.toBe('')
+  })
+
+  it('does not claim ranking for the CTF activities', () => {
+    for (const a of data.activities.filter((x) => x.id !== 'oic-insurtech')) {
+      expect(`${a.summary} ${a.result ?? ''}`).not.toMatch(BANNED_CLAIM[lang])
+    }
+  })
+
+  it('has no learning section any more', () => {
+    expect('learning' in data).toBe(false)
+  })
+})
+
+describe('English and Thai carry the same facts', () => {
+  const en = content.en
+  const th = content.th
+  const ids = (xs: { id: string }[]) => xs.map((x) => x.id)
+
+  it('has the same projects, activities and skills in the same order', () => {
+    expect(ids(en.projects)).toEqual(ids(th.projects))
+    expect(ids(en.activities)).toEqual(ids(th.activities))
+    const shape = (d: SiteData) =>
+      d.skills.map((s) => ({ id: s.id, group: s.group, sources: s.sources, selfTaught: !!s.selfTaught }))
+    expect(shape(en)).toEqual(shape(th))
+  })
+
+  it('links to the same places and uses the same stacks and images', () => {
+    const facts = (d: SiteData) => ({
+      projects: d.projects.map((p) => ({
+        id: p.id,
+        stack: p.stack,
+        image: p.image,
+        featured: p.featured,
+        links: p.links.map((l) => l.href),
+      })),
+      contacts: d.contacts.map((c) => c.href),
+      resume: d.resumeHref,
+      gpax: d.education.gpax,
+      certs: d.certificates.length,
+    })
+    expect(facts(en)).toEqual(facts(th))
+  })
+
+  it('has the same interface keys', () => {
+    const keys = (o: object): string[] =>
+      Object.entries(o).flatMap(([k, v]) =>
+        v && typeof v === 'object' ? keys(v).map((x) => `${k}.${x}`) : [k],
+      )
+    expect(keys(en.ui)).toEqual(keys(th.ui))
+  })
+
+  it('does not leave English copy untranslated in Thai or the reverse', () => {
+    expect(en.headline).not.toBe(th.headline)
+    expect(en.intro).not.toBe(th.intro)
+    // The toggle label is the one place the English page shows Thai on purpose.
+    const { switchTo, ...ui } = en.ui
+    expect(switchTo).toBe('ไทย')
+    expect(/[ก-๙]/.test(textOf([en.headline, en.intro, en.tagline, ui]).join(''))).toBe(false)
+  })
+})

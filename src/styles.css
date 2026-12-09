@@ -295,8 +295,7 @@ h1 {
   margin-bottom: 0.5rem;
 }
 
-.skill-card h3,
-.self-taught h3 {
+.skill-card h3 {
   margin: 0;
   font-size: 1.25rem;
 }
@@ -356,23 +355,6 @@ h1 {
   font-size: 0.9375rem;
 }
 
-.self-taught {
-  border-top: 2px solid var(--ink);
-  padding-top: 0.5rem;
-}
-
-.self-taught p {
-  margin: 0.25rem 0 0.5rem;
-  color: var(--muted);
-}
-
-.self-taught ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  font-weight: 700;
-}
-
 /* Graph: compact, left-aligned block instead of stretching across the page */
 .skill-graph {
   display: grid;
@@ -380,10 +362,6 @@ h1 {
   width: fit-content;
   max-width: 100%;
   margin-top: 1rem;
-}
-
-.skill-graph + .self-taught {
-  margin-top: 2rem;
 }
 
 .sg-sources,
@@ -471,12 +449,12 @@ h1 {
   }
   .skill-toggle,
   .graph-lead,
-  .skill-graph,
-  .skill-graph + .self-taught {
+  .skill-graph {
     display: none;
   }
 }
-/* ---------- activities, learning, education ---------- */
+
+/* ---------- activities and education ---------- */
 .activity-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -497,17 +475,6 @@ h1 {
 .activity-result {
   color: var(--accent-ink);
   font-weight: 700;
-}
-
-.learning-list {
-  display: grid;
-  gap: 0.5rem;
-  max-width: 40em;
-}
-
-.learning-list li {
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
 }
 
 .education-meta {
@@ -563,6 +530,231 @@ h1 {
   }
 }
 
+/* ---------- language switch and tags ---------- */
+.topnav ul {
+  align-items: center;
+}
+
+.lang-switch {
+  padding: 0.05rem 0.75rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skill-tag {
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.skill-count::after {
+  display: inline-block;
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: rotate(6deg) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+/* Hover and press feedback. The reduced-motion block below zeroes the
+   durations, so these become instant changes rather than movement. */
+.project-row,
+.activity {
+  transition: transform 0.25s ease-out, border-color 0.25s;
+}
+
+.project-row:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--accent);
+}
+
+.activity:hover {
+  transform: translateY(-3px);
+}
+
+.project-featured h3 {
+  width: fit-content;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 4px no-repeat;
+  transition: background-size 0.35s ease-out;
+}
+
+.project-featured:hover h3 {
+  background-size: 100% 4px;
+}
+
+.skill-row {
+  transition: background 0.15s, padding 0.15s;
+}
+
+.skill-row:hover {
+  padding-inline: 0.5rem;
+  background: rgb(226 67 31 / 0.07);
+}
+
+.sg-lines path {
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+.sg-source {
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.sg-source:active,
+.skill-toggle button:active {
+  transform: scale(0.97);
+}
+
+.skill-panel {
+  animation: drop 0.25s ease-out;
+}
+
+.sg-lines {
+  animation: wipe 1s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+.sg-skills li {
+  animation: rise 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 18ms + 150ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-text > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero-text > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .portrait {
+    animation: settle 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Sections fade up and their top rule draws itself once they are seen.
+     The .js class is set in index.html so nothing is hidden without scripts. */
+  .js .reveal {
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .js .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .js .section {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .js .section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ink);
+    transform-origin: left;
+    transition: transform 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .reveal:not(.is-in)::before {
+    transform: scaleX(0);
+  }
+
+  .reveal.is-in .skill-card > ul > li,
+  .reveal.is-in .activity,
+  .reveal.is-in .project-row {
+    animation: rise 0.5s ease-out both;
+    animation-delay: calc(var(--i, 0) * 35ms + 200ms);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

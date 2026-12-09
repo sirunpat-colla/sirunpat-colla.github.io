@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+﻿import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { data } from '../data'
+import { dataTh as data } from '../data'
 import { Projects } from './Projects'
 
 describe('Projects', () => {

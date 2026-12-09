@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+﻿import { type CSSProperties, useMemo, useState } from 'react'
 import { GROUP_LABEL, GROUP_ORDER } from '../lib/groups'
 import { skillsOf, sourcesOf } from '../lib/skillMap'
 import type { SiteData } from '../types'
@@ -40,21 +40,6 @@ function buildLayout(data: SiteData): Layout {
   return { height: Math.max(skills.length * ROW, prev + ROW), sources: placed, skills }
 }
 
-function SelfTaught({ data }: { data: SiteData }) {
-  const items = data.skills.filter((s) => s.selfTaught)
-  return (
-    <section className="self-taught" aria-label="เรียนรู้เอง">
-      <h3>เรียนรู้เอง</h3>
-      <p>ทักษะที่ผมฝึกนอกโปรเจกต์ จึงไม่มีงานให้กดดู</p>
-      <ul>
-        {items.map((s) => (
-          <li key={s.id}>{s.name}</li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
   const [open, setOpen] = useState<Set<string>>(new Set())
   const toggle = (id: string) =>
@@ -66,7 +51,7 @@ function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
 
   const cards = GROUP_ORDER.map((g) => ({
     group: g,
-    skills: data.skills.filter((s) => s.group === g && !s.selfTaught),
+    skills: data.skills.filter((s) => s.group === g),
   })).filter((c) => c.skills.length > 0)
 
   return (
@@ -80,23 +65,27 @@ function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
             </span>
           </header>
           <ul>
-            {c.skills.map((s) => {
+            {c.skills.map((s, i) => {
               const isOpen = open.has(s.id)
               const panelId = `skill-panel-${s.id}`
               return (
-                <li key={s.id}>
+                <li key={s.id} style={{ '--i': i } as CSSProperties}>
                   <div className="skill-row">
                     <span className="skill-name">{s.name}</span>
-                    <button
-                      type="button"
-                      className="skill-count"
-                      aria-label={`${s.sources.length} งาน: ดูงานที่ใช้ ${s.name}`}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggle(s.id)}
-                    >
-                      {s.sources.length}
-                    </button>
+                    {s.selfTaught ? (
+                      <span className="skill-tag">{data.ui.skills.selfTaught}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="skill-count"
+                        aria-label={data.ui.skills.open(s.sources.length, s.name)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggle(s.id)}
+                      >
+                        {s.sources.length}
+                      </button>
+                    )}
                   </div>
                   {isOpen && (
                     <ul id={panelId} className="skill-panel">
@@ -111,7 +100,6 @@ function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
           </ul>
         </section>
       ))}
-      <SelfTaught data={data} />
     </div>
   )
 }
@@ -124,7 +112,7 @@ function GraphView({ data }: { data: SiteData }) {
 
   return (
     <>
-      <p className="skills-lead graph-lead">กดชื่อโปรเจกต์ เพื่อดูว่าเส้นไหนโยงไปที่ทักษะอะไร</p>
+      <p className="skills-lead graph-lead">{data.ui.skills.graphLead}</p>
       <div className="skill-graph" data-testid="skill-graph" style={{ height: layout.height }}>
         <div className="sg-sources">
           {layout.sources.map((s) => (
@@ -163,21 +151,20 @@ function GraphView({ data }: { data: SiteData }) {
         </svg>
 
         <ul className="sg-skills">
-          {layout.skills.map((k) => (
+          {layout.skills.map((k, i) => (
             <li
               key={k.id}
               data-skill-label={k.id}
               className={
                 isLinked(k.sources) ? 'is-active' : selected !== null ? 'is-dim' : undefined
               }
-              style={{ top: k.y - ROW / 2, height: ROW }}
+              style={{ top: k.y - ROW / 2, height: ROW, '--i': i } as CSSProperties}
             >
               {k.name}
             </li>
           ))}
         </ul>
       </div>
-      <SelfTaught data={data} />
     </>
   )
 }
@@ -186,9 +173,9 @@ export function SkillMap({ data }: { data: SiteData }) {
   const [mode, setMode] = useState<Mode>('index')
 
   return (
-    <Section id="skills" number="02" title="แผนผังทักษะ">
+    <Section id="skills" number="02" title={data.ui.sections.skills}>
       <div className="skills-head">
-        <p className="skills-lead">ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ</p>
+        <p className="skills-lead">{data.ui.skills.lead}</p>
         <div className="skill-toggle">
           {(['index', 'graph'] as const).map((m) => (
             <button

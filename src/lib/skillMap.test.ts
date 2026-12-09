@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest'
-import { data } from '../data'
+﻿import { describe, expect, it } from 'vitest'
+import { dataTh as data } from '../data'
 import type { SiteData } from '../types'
 import { skillsOf, sourcesOf, validateData } from './skillMap'
 
-const clone = (): SiteData => structuredClone(data)
+// structuredClone cannot copy the interface functions, so clone the content
+// part and share the (never mutated) interface strings.
+const clone = (): SiteData => ({ ...structuredClone({ ...data, ui: undefined }), ui: data.ui }) as SiteData
 
 describe('sourcesOf / skillsOf', () => {
   it('returns SignLearn as a source of the docker skill', () => {

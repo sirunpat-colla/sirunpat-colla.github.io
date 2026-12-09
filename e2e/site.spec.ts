@@ -9,6 +9,9 @@ for (const [name, size] of [
   ['phone', PHONE],
 ] as const) {
   test(`axe finds no serious or critical violations on ${name}`, async ({ page }) => {
+    // Reduced motion shows the final state at once; axe would otherwise read
+    // half-faded text mid-entrance and report false contrast failures.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize(size)
     await page.goto('/')
     const results = await new AxeBuilder({ page }).analyze()
@@ -36,7 +39,7 @@ test('phone: long unbroken text (a long URL or identifier) does not push the pag
     // characters, the case that actually overflows.
     const long = 'ทดสอบ' + 'x'.repeat(220)
     document
-      .querySelectorAll('.hero-intro, .project-featured p, .project-row p, .activity p, .learning-list li, .cert-list li, .skill-name')
+      .querySelectorAll('.hero-intro, .project-featured p, .project-row p, .activity p, .cert-list li, .skill-name')
       .forEach((el) => {
         el.textContent = long
       })
@@ -60,7 +63,7 @@ test('every request stays on the same origin', async ({ page }) => {
 test('desktop: the Index opens a skill with the keyboard only', async ({ page }) => {
   await page.setViewportSize(DESKTOP)
   await page.goto('/')
-  const target = page.getByRole('button', { name: '1 งาน: ดูงานที่ใช้ Docker + Docker Compose' })
+  const target = page.getByRole('button', { name: '1: where Docker + Docker Compose was used' })
   let reached = false
   for (let i = 0; i < 120 && !reached; i++) {
     await page.keyboard.press('Tab')
@@ -117,7 +120,7 @@ test('reduced motion: no transition or animation and no smooth scrolling', async
 test('missing photos show the waiting box instead of a broken image', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.getByText('รอรูปจริง').first()).toBeVisible()
+  await expect(page.getByText('Photo coming soon').first()).toBeVisible()
   const broken = await page.evaluate(
     () => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
   )
@@ -133,4 +136,45 @@ test('no console errors on load (missing photos aside)', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   expect(errors).toEqual([])
+})
+
+test('the page opens in English and the toggle switches to Thai and is remembered', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('whole system')
+
+  await page.getByRole('button', { name: 'ไทย' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('ผมชอบมองระบบ')
+
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('ผมชอบมองระบบ')
+  const bad = (await new AxeBuilder({ page }).analyze()).violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  )
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+})
+
+test('sections below the fold are hidden until scrolled to, then fade in', async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  const education = page.locator('#education')
+  await expect(education).toHaveCSS('opacity', '0')
+  await education.scrollIntoViewIfNeeded()
+  await expect(education).toHaveCSS('opacity', '1')
+})
+
+test('with reduced motion every section is visible without scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('#education')).toHaveCSS('opacity', '1')
+})
+
+test('self-taught skills sit in their group with a tag and no count', async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  const row = page.locator('.skill-row', { hasText: 'Linux' })
+  await expect(row).toContainText('self-taught')
+  await expect(row.getByRole('button')).toHaveCount(0)
 })

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Project, SiteData } from '../types'
 import { ExternalLink } from './ExternalLink'
 import { ImageSlot } from './ImageSlot'
@@ -28,7 +29,7 @@ export function Projects({ data }: { data: SiteData }) {
   const rest = data.projects.filter((p) => !p.featured)
 
   return (
-    <Section id="projects" number="01" title="งานที่ผมภูมิใจ">
+    <Section id="projects" number="01" title={data.ui.sections.projects}>
       {featured.map((p) => (
         <article key={p.id} className="project-featured">
           <div className="project-featured-text">
@@ -37,13 +38,18 @@ export function Projects({ data }: { data: SiteData }) {
             <Meta project={p} />
             <Links project={p} />
           </div>
-          <ImageSlot src={p.image} alt={`หน้าจอของ ${p.name}`} className="project-shot" />
+          <ImageSlot
+            src={p.image}
+            alt={data.ui.shotAlt(p.name)}
+            waiting={data.ui.waiting}
+            className="project-shot"
+          />
         </article>
       ))}
 
       <ul className="project-rows">
-        {rest.map((p) => (
-          <li key={p.id} className="project-row">
+        {rest.map((p, i) => (
+          <li key={p.id} className="project-row" style={{ '--i': i } as CSSProperties}>
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
             <Meta project={p} />

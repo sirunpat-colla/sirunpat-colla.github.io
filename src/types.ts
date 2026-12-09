@@ -1,4 +1,4 @@
-export type Link = { label: string; href: string }
+﻿export type Link = { label: string; href: string }
 
 export type Source = {
   id: string
@@ -44,7 +44,45 @@ export type Skill = {
 
 export type Certificate = { name: string; issuer: string; date: string }
 
+export type Lang = 'en' | 'th'
+
+/** Every piece of interface text, so a language is one object. */
+export type Ui = {
+  nav: {
+    label: string
+    projects: string
+    skills: string
+    activities: string
+    education: string
+    contact: string
+  }
+  sections: {
+    projects: string
+    skills: string
+    activities: string
+    education: string
+    contact: string
+  }
+  resume: { download: string; soon: string }
+  photoAlt: string
+  waiting: string
+  shotAlt: (name: string) => string
+  contactLead: string
+  certificatesLabel: string
+  skills: {
+    lead: string
+    graphLead: string
+    selfTaught: string
+    /** Accessible name of a count button; it must start with the visible number. */
+    open: (count: number, name: string) => string
+  }
+  /** Visible text of the toggle: the name of the language it switches to. */
+  switchTo: string
+}
+
 export type SiteData = {
+  lang: Lang
+  ui: Ui
   name: string
   tagline: string
   /** Path of the resume PDF once it exists; the button stays disabled until then. */
@@ -55,7 +93,6 @@ export type SiteData = {
   projects: Project[]
   activities: Activity[]
   skills: Skill[]
-  learning: string[]
   education: { degree: string; school: string; expected: string; gpax: string }
   certificates: Certificate[]
 }

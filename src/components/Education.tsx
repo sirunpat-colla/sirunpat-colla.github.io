@@ -4,7 +4,7 @@ import { Section } from './Section'
 export function Education({ data }: { data: SiteData }) {
   const { education, certificates } = data
   return (
-    <Section id="education" number="05" title="การศึกษาและใบเซอร์">
+    <Section id="education" number="04" title={data.ui.sections.education}>
       <div className="education">
         <h3>{education.school}</h3>
         <p>{education.degree}</p>
@@ -12,7 +12,7 @@ export function Education({ data }: { data: SiteData }) {
           GPAX {education.gpax} · {education.expected}
         </p>
       </div>
-      <ul className="cert-list" aria-label="ใบเซอร์">
+      <ul className="cert-list" aria-label={data.ui.certificatesLabel}>
         {certificates.map((c) => (
           <li key={c.name}>{`${c.name} · ${c.issuer} · ${c.date}`}</li>
         ))}

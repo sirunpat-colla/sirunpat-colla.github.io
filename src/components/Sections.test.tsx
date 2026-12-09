@@ -1,10 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import App from '../App'
-import { data } from '../data'
+import { dataEn, dataTh as data } from '../data'
 import { Activities } from './Activities'
 import { Education } from './Education'
-import { Learning } from './Learning'
 
 describe('Activities', () => {
   it('shows OIC InsurTech as Top 50 Finalist', () => {
@@ -22,14 +20,6 @@ describe('Activities', () => {
   })
 })
 
-describe('Learning', () => {
-  it('lists GitHub Actions as something still being learned', () => {
-    render(<Learning data={data} />)
-    expect(screen.getByRole('heading', { level: 2, name: /กำลังเรียนอยู่/ })).toBeInTheDocument()
-    expect(screen.getByText(/GitHub Actions/)).toBeInTheDocument()
-  })
-})
-
 describe('Education', () => {
   it('shows GPAX 3.27 and the expected graduation year', () => {
     render(<Education data={data} />)
@@ -44,17 +34,9 @@ describe('Education', () => {
     const items = within(screen.getByRole('list', { name: 'ใบเซอร์' })).getAllByRole('listitem')
     expect(items.map((li) => li.textContent)).toContain(want)
   })
-})
 
-describe('App', () => {
-  it('renders the sections in the agreed order with numbers 01 to 06', () => {
-    render(<App />)
-    const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent ?? '')
-    const keys = ['งานที่ผมภูมิใจ', 'แผนผังทักษะ', 'กิจกรรม', 'กำลังเรียนอยู่', 'การศึกษา', 'ติดต่อ']
-    expect(titles).toHaveLength(keys.length)
-    keys.forEach((k, i) => {
-      expect(titles[i]).toContain(k)
-      expect(titles[i]).toContain(`0${i + 1}`)
-    })
+  it('labels the certificate list in English for the English data', () => {
+    render(<Education data={dataEn} />)
+    expect(screen.getByRole('list', { name: 'Certificates' })).toBeInTheDocument()
   })
 })

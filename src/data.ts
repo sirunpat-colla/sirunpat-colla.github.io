@@ -1,6 +1,39 @@
-import type { SiteData } from './types'
+﻿import type { SiteData } from './types'
 
-export const data: SiteData = {
+export { dataEn } from './data.en'
+
+export const dataTh: SiteData = {
+  lang: 'th',
+  ui: {
+    nav: {
+      label: 'เมนูหลัก',
+      projects: 'งาน',
+      skills: 'ทักษะ',
+      activities: 'กิจกรรม',
+      education: 'การศึกษา',
+      contact: 'ติดต่อ',
+    },
+    sections: {
+      projects: 'งานที่ผมภูมิใจ',
+      skills: 'แผนผังทักษะ',
+      activities: 'กิจกรรมและงานแข่ง',
+      education: 'การศึกษาและใบเซอร์',
+      contact: 'ติดต่อ',
+    },
+    resume: { download: 'ดาวน์โหลด Resume', soon: 'Resume (เร็ว ๆ นี้)' },
+    photoAlt: 'รูปถ่ายของฟิน',
+    waiting: 'รอรูปจริง',
+    shotAlt: (name) => `หน้าจอของ ${name}`,
+    contactLead: 'ติดต่อผมได้ทางอีเมลหรือช่องทางด้านล่าง',
+    certificatesLabel: 'ใบเซอร์',
+    skills: {
+      lead: 'ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ',
+      graphLead: 'กดชื่อโปรเจกต์ เพื่อดูว่าเส้นไหนโยงไปที่ทักษะอะไร',
+      selfTaught: 'เรียนเอง',
+      open: (count, name) => `${count} งาน: ดูงานที่ใช้ ${name}`,
+    },
+    switchTo: 'EN',
+  },
   name: 'Sirunpat Boonma (Fin)',
   tagline: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ ปี 3 มศว. สนใจ DevOps และ Cyber Security',
   headline: 'ผมชอบมองระบบให้เห็นทั้งภาพ แล้วค่อยลงไปแก้ทีละจุด',
@@ -124,6 +157,7 @@ export const data: SiteData = {
     { id: 'pnpm-monorepo', name: 'pnpm monorepo', group: 'devops', sources: ['signlearn'] },
     { id: 'firebase-hosting', name: 'Firebase Hosting', group: 'devops', sources: ['tendonix'] },
     { id: 'apache-xampp', name: 'Apache (XAMPP)', group: 'devops', sources: ['tablenow'] },
+    { id: 'github-actions', name: 'CI/CD (GitHub Actions)', group: 'devops', sources: ['signlearn'] },
 
     {
       id: 'password-hashing',
@@ -176,11 +210,6 @@ export const data: SiteData = {
     { id: 'linux', name: 'Linux', group: 'devops', sources: [], selfTaught: true },
     { id: 'bash', name: 'Bash', group: 'devops', sources: [], selfTaught: true },
     { id: 'burp-suite', name: 'Burp Suite', group: 'security', sources: [], selfTaught: true },
-  ],
-  learning: [
-    'CI/CD ด้วย GitHub Actions (กำลังตั้งให้ SignLearn รันเทสต์อัตโนมัติ)',
-    'การ deploy ระบบขึ้นเซิร์ฟเวอร์จริง',
-    'Linux ให้ลึกกว่าตอนนี้',
   ],
   education: {
     degree: 'วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์ (ปี 3)',

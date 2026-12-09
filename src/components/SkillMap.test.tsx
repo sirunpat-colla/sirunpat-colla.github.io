@@ -1,7 +1,7 @@
 ﻿import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { data } from '../data'
+import { dataEn, dataTh as data } from '../data'
 import { GROUP_LABEL } from '../lib/groups'
 import { SkillMap } from './SkillMap'
 
@@ -97,14 +97,43 @@ describe('SkillMap: Index view', () => {
     expect(btn).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('puts Linux, Bash and Burp Suite in a separate self-taught card with no count buttons', () => {
+  const cardOf = (group: keyof typeof GROUP_LABEL) =>
+    screen.getByRole('heading', { level: 3, name: new RegExp(GROUP_LABEL[group]) }).closest('section')!
+
+  it('lists Linux and Bash in the DevOps card and Burp Suite in the Security card', () => {
     render(<SkillMap data={data} />)
-    const card = screen.getByRole('region', { name: 'เรียนรู้เอง' })
-    for (const name of ['Linux', 'Bash', 'Burp Suite']) expect(card).toHaveTextContent(name)
-    expect(within(card).queryAllByRole('button')).toHaveLength(0)
+    expect(cardOf('devops')).toHaveTextContent('Linux')
+    expect(cardOf('devops')).toHaveTextContent('Bash')
+    expect(cardOf('security')).toHaveTextContent('Burp Suite')
+  })
+
+  it('shows self-taught skills with a tag and no number or button', () => {
+    render(<SkillMap data={data} />)
     for (const name of ['Linux', 'Bash', 'Burp Suite']) {
-      expect(screen.queryByRole('button', { name: openLabel(name) })).toBeNull()
+      const row = screen.getByText(name).closest('li')!
+      expect(within(row).queryByRole('button')).toBeNull()
+      expect(row).toHaveTextContent(data.ui.skills.selfTaught)
+      expect(row.textContent).not.toMatch(/\d/)
     }
+  })
+
+  it('has no separate self-taught card any more', () => {
+    render(<SkillMap data={data} />)
+    expect(screen.queryByRole('region', { name: 'เรียนรู้เอง' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'เรียนรู้เอง' })).toBeNull()
+  })
+
+  it('counts self-taught skills in the card total', () => {
+    render(<SkillMap data={data} />)
+    const total = data.skills.filter((s) => s.group === 'devops').length
+    expect(cardOf('devops').querySelector('.skill-card-count')).toHaveTextContent(String(total))
+  })
+
+  it('writes the same card layout in English', () => {
+    render(<SkillMap data={dataEn} />)
+    expect(screen.getByRole('heading', { level: 2, name: /Skills/ })).toBeInTheDocument()
+    const s = dataEn.skills.find((x) => x.id === 'docker')!
+    expect(screen.getByRole('button', { name: dataEn.ui.skills.open(s.sources.length, s.name) })).toBeInTheDocument()
   })
 })
 

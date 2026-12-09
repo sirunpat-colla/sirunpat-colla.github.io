@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+﻿import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { data } from '../data'
+import { dataEn, dataTh, dataTh as data } from '../data'
 import { Contact } from './Contact'
 import { Hero } from './Hero'
 
@@ -47,6 +47,35 @@ describe('Hero', () => {
     fireEvent.error(img)
     expect(screen.queryByAltText(/รูปถ่าย/)).toBeNull()
     expect(screen.getByText(/รอรูปจริง/)).toBeInTheDocument()
+  })
+})
+
+describe('Hero language toggle', () => {
+  it('offers the other language and reports the choice', () => {
+    const picked: string[] = []
+    const { unmount } = render(<Hero data={dataTh} onLangChange={(l) => picked.push(l)} />)
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    unmount()
+    render(<Hero data={dataEn} onLangChange={(l) => picked.push(l)} />)
+    fireEvent.click(screen.getByRole('button', { name: 'ไทย' }))
+    expect(picked).toEqual(['en', 'th'])
+  })
+
+  it('marks the Thai label as Thai for screen readers', () => {
+    render(<Hero data={dataEn} onLangChange={() => {}} />)
+    expect(screen.getByRole('button', { name: 'ไทย' })).toHaveAttribute('lang', 'th')
+  })
+
+  it('shows no toggle when nothing listens for it', () => {
+    render(<Hero data={dataTh} />)
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('translates the navigation and the resume placeholder', () => {
+    render(<Hero data={dataEn} />)
+    expect(screen.getByRole('link', { name: 'Skills' })).toHaveAttribute('href', '#skills')
+    expect(screen.getByText(/coming soon/i)).toBeInTheDocument()
+    expect(screen.getByAltText(/photo of Fin/i)).toBeInTheDocument()
   })
 })
 

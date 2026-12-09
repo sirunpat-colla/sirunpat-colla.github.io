@@ -1,6 +1,6 @@
-# Portfolio ของ Fin (Sirunpat Boonma)
+﻿# Portfolio ของ Fin (Sirunpat Boonma)
 
-เว็บ portfolio หน้าเดียว สร้างด้วย Vite + React + TypeScript เนื้อหาทั้งหมดอยู่ในไฟล์เดียวคือ `src/data.ts`
+เว็บ portfolio หน้าเดียว สร้างด้วย Vite + React + TypeScript เนื้อหาอยู่ในสองไฟล์คือ `src/data.ts` (ภาษาไทย) และ `src/data.en.ts` (ภาษาอังกฤษ) เว็บเปิดมาเป็นอังกฤษ มีปุ่มสลับเป็นไทยที่เมนูบนสุด และจำภาษาที่เลือกไว้
 
 ## รันในเครื่อง
 
@@ -14,14 +14,15 @@ npm run test:e2e   # เทสต์ในเบราว์เซอร์ (Pla
 
 ## แก้เนื้อหา
 
-แก้ที่ `src/data.ts` เท่านั้น แล้วรัน `npm test` ตัวตรวจจะเตือนถ้า
+แก้ที่ `src/data.ts` และ `src/data.en.ts` ให้ตรงกัน แล้วรัน `npm test` ตัวตรวจจะเตือนถ้า
 
 - ทักษะไม่มีโปรเจกต์ที่มา (ยกเว้นกลุ่ม "เรียนรู้เอง")
 - โปรเจกต์ไม่มีทักษะโยงถึง
 - ลิงก์ไม่ใช่ `https://` หรือ `mailto:`
 - ข้อความตรงกับค่าที่ตกลงกันไว้ไม่ครบ (GPAX, ลิงก์ติดต่อ, ฯลฯ)
+- สองภาษามีโปรเจกต์ ทักษะ ลิงก์ หรือข้อความหน้าเว็บไม่ตรงกัน
 
-เมื่อ CI ของ SignLearn รันผ่านจริงแล้ว ให้ย้าย GitHub Actions จาก `learning` ไปใส่ใน `skills` พร้อม `sources: ['signlearn']` แล้วลบข้อความที่เกี่ยวข้องออกจาก `learning` และอัปเดตเทสต์ใน `src/data.test.ts` ที่ห้ามมี GitHub Actions ในทักษะ
+ทักษะ CI/CD (GitHub Actions) อยู่ในกลุ่ม DevOps และอ้างว่ามาจาก SignLearn ก่อน push เว็บ ให้แน่ใจว่า workflow ของ SignLearn รันผ่านบน GitHub จริงแล้ว ถ้ายังไม่ผ่าน ให้ลบทักษะ `github-actions` ออกจากทั้งสองไฟล์และจากเทสต์ใน `src/content.test.ts`
 
 ## ใส่รูปจริง
 

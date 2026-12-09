@@ -1,26 +1,42 @@
-import type { SiteData } from '../types'
+import type { Lang, SiteData } from '../types'
 import { ExternalLink } from './ExternalLink'
 import { ImageSlot } from './ImageSlot'
 
-const NAV = [
-  { href: '#projects', label: 'งาน' },
-  { href: '#skills', label: 'ทักษะ' },
-  { href: '#activities', label: 'กิจกรรม' },
-  { href: '#education', label: 'การศึกษา' },
-  { href: '#contact', label: 'ติดต่อ' },
-]
+type Props = { data: SiteData; onLangChange?: (lang: Lang) => void }
 
-export function Hero({ data }: { data: SiteData }) {
+export function Hero({ data, onLangChange }: Props) {
+  const { ui } = data
+  const nav = [
+    { href: '#projects', label: ui.nav.projects },
+    { href: '#skills', label: ui.nav.skills },
+    { href: '#activities', label: ui.nav.activities },
+    { href: '#education', label: ui.nav.education },
+    { href: '#contact', label: ui.nav.contact },
+  ]
+  const other: Lang = data.lang === 'en' ? 'th' : 'en'
+
   return (
     <header className="hero" id="top">
-      <nav className="topnav" aria-label="เมนูหลัก">
+      <nav className="topnav" aria-label={ui.nav.label}>
         <span className="brand">Fin</span>
         <ul>
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <li key={n.href}>
               <a href={n.href}>{n.label}</a>
             </li>
           ))}
+          {onLangChange && (
+            <li>
+              <button
+                type="button"
+                className="lang-switch"
+                lang={other}
+                onClick={() => onLangChange(other)}
+              >
+                {ui.switchTo}
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -34,12 +50,12 @@ export function Hero({ data }: { data: SiteData }) {
             {data.resumeHref ? (
               <li>
                 <a href={data.resumeHref} className="hero-resume">
-                  ดาวน์โหลด Resume
+                  {ui.resume.download}
                 </a>
               </li>
             ) : (
               <li>
-                <span className="hero-resume is-soon">Resume (เร็ว ๆ นี้)</span>
+                <span className="hero-resume is-soon">{ui.resume.soon}</span>
               </li>
             )}
             {data.contacts.map((c) => (
@@ -49,7 +65,12 @@ export function Hero({ data }: { data: SiteData }) {
             ))}
           </ul>
         </div>
-        <ImageSlot src="images/fin.jpg" alt="รูปถ่ายของฟิน" className="portrait" />
+        <ImageSlot
+          src="images/fin.jpg"
+          alt={ui.photoAlt}
+          waiting={ui.waiting}
+          className="portrait"
+        />
       </div>
     </header>
   )
