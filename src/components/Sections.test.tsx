@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+﻿import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { dataEn, dataTh as data } from '../data'
 import { Activities } from './Activities'
@@ -17,6 +17,23 @@ describe('Activities', () => {
       const item = screen.getByRole('heading', { name }).closest('li')!
       expect(item.textContent).not.toMatch(/รางวัล|อันดับ|ชนะ|แชมป์/)
     }
+  })
+})
+
+describe('Activities highlights', () => {
+  it('marks exactly the agreed phrases and keeps each summary whole', () => {
+    render(<Activities data={data} />)
+    for (const a of data.activities) {
+      const item = screen.getByRole('heading', { level: 3, name: a.name }).closest('li')!
+      expect([...item.querySelectorAll('mark')].map((m) => m.textContent), a.name).toEqual(a.highlights)
+      expect([...item.querySelectorAll('p')].some((p) => p.textContent === a.summary), a.name).toBe(true)
+    }
+  })
+
+  it('does not mark the result line', () => {
+    render(<Activities data={data} />)
+    const item = screen.getByRole('heading', { name: /OIC InsurTech/ }).closest('li')!
+    expect(item.querySelector('.activity-result mark')).toBeNull()
   })
 })
 

@@ -52,3 +52,16 @@ describe('Projects', () => {
     expect(screen.getAllByText(/TensorFlow\.js/).length).toBeGreaterThan(0)
   })
 })
+
+describe('Projects highlights', () => {
+  it('marks exactly the agreed phrases in each summary and keeps the summary text whole', () => {
+    render(<Projects data={data} />)
+    for (const p of data.projects) {
+      const card = screen.getByRole('heading', { level: 3, name: p.name }).closest('article, li')!
+      const marks = [...card.querySelectorAll('mark')].map((m) => m.textContent)
+      expect(marks, p.name).toEqual(p.highlights)
+      const summary = [...card.querySelectorAll('p')].find((el) => el.textContent === p.summary)
+      expect(summary, `${p.name} summary text`).toBeDefined()
+    }
+  })
+})

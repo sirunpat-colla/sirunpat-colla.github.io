@@ -104,6 +104,29 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     expect(data.intro).not.toMatch(winning[lang])
   })
 
+  it('highlights one to two phrases in every project and activity, each occurring once in its summary', () => {
+    for (const item of [...data.projects, ...data.activities]) {
+      expect(item.highlights.length, item.id).toBeGreaterThanOrEqual(1)
+      expect(item.highlights.length, item.id).toBeLessThanOrEqual(2)
+      for (const h of item.highlights) {
+        expect(item.summary.split(h).length - 1, `${item.id}: ${h}`).toBe(1)
+      }
+    }
+  })
+
+  it('never highlights a stated limitation of a project', () => {
+    const limitation = /not deployed|penetration|ยังไม่ได้ติดตั้ง|penetration test|diagnostic|ไม่ใช่เครื่องมือวินิจฉัย/i
+    for (const item of [...data.projects, ...data.activities]) {
+      for (const h of item.highlights) expect(h, item.id).not.toMatch(limitation)
+    }
+  })
+
+  it('does not name software engineering as a target (taken out for now)', () => {
+    const target = `${data.role} ${data.openTo} ${data.intro}`
+    expect(target).not.toMatch(/software|ซอฟต์แวร์/i)
+    expect(data.role).toBe('DevOps · Cyber Security')
+  })
+
   it('has a role line, an education line and an open-to line', () => {
     expect(data.role).toContain('DevOps')
     expect(data.openTo).toContain('DevOps')
@@ -123,6 +146,8 @@ describe('English and Thai carry the same facts', () => {
   it('has the same projects, activities and skills in the same order', () => {
     expect(ids(en.projects)).toEqual(ids(th.projects))
     expect(ids(en.activities)).toEqual(ids(th.activities))
+    const marked = (d: SiteData) => [...d.projects, ...d.activities].map((x) => [x.id, x.highlights.length])
+    expect(marked(en)).toEqual(marked(th))
     const shape = (d: SiteData) =>
       d.skills.map((s) => ({ id: s.id, group: s.group, sources: s.sources, selfTaught: !!s.selfTaught }))
     expect(shape(en)).toEqual(shape(th))
@@ -132,6 +157,7 @@ describe('English and Thai carry the same facts', () => {
     const facts = (d: SiteData) => ({
       projects: d.projects.map((p) => ({
         id: p.id,
+        highlights: p.highlights.length,
         stack: p.stack,
         image: p.image,
         featured: p.featured,

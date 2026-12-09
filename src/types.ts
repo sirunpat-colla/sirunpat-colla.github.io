@@ -11,6 +11,8 @@ export type Source = {
 export type Project = Source & {
   kind: 'project'
   summary: string
+  /** Phrases inside summary to mark; each must occur exactly once. */
+  highlights: string[]
   stack: string[]
   teamNote: string
   links: Link[]
@@ -21,6 +23,8 @@ export type Project = Source & {
 export type Activity = Source & {
   kind: 'activity'
   summary: string
+  /** Phrases inside summary to mark; each must occur exactly once. */
+  highlights: string[]
   result?: string
   links: Link[]
 }

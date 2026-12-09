@@ -202,3 +202,13 @@ test('hero: the name is the h1 and the two key phrases are highlighted', async (
     'Top 50 finalists at the OIC InsurTech Award',
   ])
 })
+
+test('projects and activities carry highlighted phrases, and the hero no longer names software engineering', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('#projects mark')).toHaveCount(6)
+  await expect(page.locator('#activities mark')).toHaveCount(3)
+  await expect(page.locator('#projects mark').first()).toHaveText('deaf and hard-of-hearing viewers')
+  await expect(page.locator('.hero-role')).toHaveText('DevOps · Cyber Security')
+  await expect(page.locator('.open-to').first()).toHaveText('Open to DevOps and Cyber Security internships')
+})

@@ -1,25 +1,10 @@
-import { Fragment } from 'react'
-import type { Lang, SiteData } from '../types'
+﻿import type { Lang, SiteData } from '../types'
 import { ExternalLink } from './ExternalLink'
+import { Highlighted } from './Highlighted'
 import { ImageSlot } from './ImageSlot'
 import { OpenTo } from './OpenTo'
 
 type Props = { data: SiteData; onLangChange?: (lang: Lang) => void }
-
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
-/** The intro with the given phrases wrapped in <mark>; the text itself is unchanged. */
-function Highlighted({ text, phrases }: { text: string; phrases: string[] }) {
-  if (phrases.length === 0) return <>{text}</>
-  const pattern = new RegExp(`(${phrases.map(escapeRegExp).join('|')})`)
-  return (
-    <>
-      {text.split(pattern).map((part, i) =>
-        phrases.includes(part) ? <mark key={i}>{part}</mark> : <Fragment key={i}>{part}</Fragment>,
-      )}
-    </>
-  )
-}
 
 export function Hero({ data, onLangChange }: Props) {
   const { ui } = data

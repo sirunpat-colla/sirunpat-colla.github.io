@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Project, SiteData } from '../types'
 import { ExternalLink } from './ExternalLink'
+import { Highlighted } from './Highlighted'
 import { ImageSlot } from './ImageSlot'
 import { Section } from './Section'
 
@@ -34,7 +35,9 @@ export function Projects({ data }: { data: SiteData }) {
         <article key={p.id} className="project-featured">
           <div className="project-featured-text">
             <h3>{p.name}</h3>
-            <p>{p.summary}</p>
+            <p>
+              <Highlighted text={p.summary} phrases={p.highlights} />
+            </p>
             <Meta project={p} />
             <Links project={p} />
           </div>
@@ -51,7 +54,9 @@ export function Projects({ data }: { data: SiteData }) {
         {rest.map((p, i) => (
           <li key={p.id} className="project-row" style={{ '--i': i } as CSSProperties}>
             <h3>{p.name}</h3>
-            <p>{p.summary}</p>
+            <p>
+              <Highlighted text={p.summary} phrases={p.highlights} />
+            </p>
             <Meta project={p} />
             <Links project={p} />
           </li>

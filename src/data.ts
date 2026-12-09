@@ -42,12 +42,12 @@ export const dataTh: SiteData = {
     switchTo: 'EN',
   },
   name: 'Sirunpat Boonma',
-  role: 'DevOps · Cyber Security · Software Engineering',
+  role: 'DevOps · Cyber Security',
   tagline: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ ปี 3 มหาวิทยาลัยศรีนครินทรวิโรฒ',
-  openTo: 'เปิดรับฝึกงานสาย DevOps, Cyber Security และซอฟต์แวร์',
+  openTo: 'เปิดรับฝึกงานสาย DevOps และ Cyber Security',
   headline: 'ผมชอบมองระบบให้เห็นทั้งภาพ แล้วค่อยลงไปแก้ทีละจุด',
   intro:
-    'ผมชื่อฟิน อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ ผมเคยทำ SignLearn ที่มีการทดสอบอัตโนมัติกว่า 5,000 รายการ และในปี 2026 ทีมผมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award นอกจากนั้นผมสนใจ Cyber Security กับงานซอฟต์แวร์ และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
+    'ผมชื่อฟิน อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ ผมเคยทำ SignLearn ที่มีการทดสอบอัตโนมัติกว่า 5,000 รายการ และในปี 2026 ทีมผมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award นอกจากนั้นผมสนใจ Cyber Security และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
   highlights: ['การทดสอบอัตโนมัติกว่า 5,000 รายการ', 'เข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award'],
   contacts: [
     { label: 'อีเมล', href: 'mailto:sirunpatfn@gmail.com' },
@@ -66,6 +66,7 @@ export const dataTh: SiteData = {
       image: 'images/projects/signlearn.jpg',
       summary:
         'แพลตฟอร์มวิดีโอสำหรับคนหูหนวกและหูตึง ให้ AI หลายตัวช่วยกันถอดเสียง เขียนคำบรรยายภาษาไทย และจับคู่ท่ามือ แล้วให้คนเป็นผู้ตัดสินใจสุดท้าย ผมชอบโปรเจกต์นี้เพราะต้องคิดทั้งระบบ ตั้งแต่ฐานข้อมูลและ Docker ไปจนถึงการทดสอบอัตโนมัติกว่า 5,000 รายการ โค้ดพัฒนาโดยใช้เอเจนต์ AI (Claude Code) ช่วยเขียน โดยมีคนอนุมัติ ตอนนี้ยังไม่ได้ติดตั้งบนเซิร์ฟเวอร์จริง และยังไม่ได้ทำ penetration test',
+      highlights: ['คนหูหนวกและหูตึง', 'การทดสอบอัตโนมัติกว่า 5,000 รายการ'],
       stack: [
         'Next.js',
         'Express',
@@ -86,6 +87,7 @@ export const dataTh: SiteData = {
       name: 'TableNow',
       summary:
         'ระบบจองโต๊ะร้านอาหาร ลูกค้าเลือกโต๊ะจากผังร้านจริง เจ้าของร้านวาดผังและจัดการการจองเองได้ ระบบกันจองซ้ำช่วงเวลาเดียวกัน',
+      highlights: ['ระบบกันจองซ้ำช่วงเวลาเดียวกัน'],
       stack: ['PHP', 'MySQL', 'JavaScript'],
       teamNote: 'งานทีมวิชา CPE204',
       links: [
@@ -98,6 +100,7 @@ export const dataTh: SiteData = {
       name: 'AI Lucent',
       summary:
         'เว็บสาธิตโมเดลอ่านภาพเอกซเรย์ทรวงอก เทียบ DenseNet-121 กับ ConvNeXt-Tiny พร้อมแผนที่ความร้อน Grad-CAM ค่า AUROC เฉลี่ย 0.818 และ 0.820 ใช้เพื่อการศึกษา ไม่ใช่เครื่องมือวินิจฉัย',
+      highlights: ['เทียบ DenseNet-121 กับ ConvNeXt-Tiny', 'แผนที่ความร้อน Grad-CAM'],
       stack: ['Python', 'FastAPI', 'PyTorch'],
       teamNote: 'งานทีม',
       links: [
@@ -110,6 +113,7 @@ export const dataTh: SiteData = {
       name: 'Tendonix',
       summary:
         'เว็บติดตามการฟื้นฟูหลังผ่าตัดเข่า ใช้กล้องวัดมุมเข่าด้วยการตรวจจับท่าทาง และมีโปรแกรมกายภาพบำบัดแบ่งตามระยะการฟื้นตัว',
+      highlights: ['วัดมุมเข่าด้วยการตรวจจับท่าทาง'],
       stack: ['React', 'TensorFlow.js', 'Firebase'],
       teamNote: 'งานคู่ 2 คน วิชา CPE121',
       links: [{ label: 'โค้ดบน GitHub', href: 'https://github.com/nottoio555/Tendonix' }],
@@ -124,6 +128,7 @@ export const dataTh: SiteData = {
       result: 'Top 50 Finalist (ส.ค. 2026)',
       summary:
         'ทีม TOK ROB LAK ทำ CareFall AI ระบบที่ใช้ Computer Vision ดูท่าทางผู้สูงอายุผ่านกล้อง ประเมินความเสี่ยงการล้มและแจ้งเตือน เพื่อให้บริษัทประกันป้องกันก่อนเกิดเหตุแทนการจ่ายเคลมทีหลัง',
+      highlights: ['ประเมินความเสี่ยงการล้มและแจ้งเตือน'],
       links: [],
     },
     {
@@ -133,6 +138,7 @@ export const dataTh: SiteData = {
       shortName: 'Storm Tiger CTF',
       summary:
         'เข้าอบรมและแข่ง CTF ทั้งฝั่งโจมตีและฝั่งป้องกัน วิเคราะห์ Windows Registry หาร่องรอยมัลแวร์ ดูทราฟฟิก ICMP ด้วย Wireshark ทดสอบ SQL injection และหาโฟลเดอร์ .git ที่เปิดทิ้งไว้ด้วย ffuf',
+      highlights: ['ทั้งฝั่งโจมตีและฝั่งป้องกัน'],
       links: [],
     },
     {
@@ -141,6 +147,7 @@ export const dataTh: SiteData = {
       name: 'Cyber Security Camp',
       summary:
         'ฝึก digital forensics และ steganography กับไฟล์ภาพที่เสียหาย แกะโครงสร้างไฟล์ PNG ด้วย Hex editor ดึงไฟล์ที่ซ่อนอยู่ท้ายภาพ และดู metadata ด้วย ExifTool และ CyberChef',
+      highlights: ['ดึงไฟล์ที่ซ่อนอยู่ท้ายภาพ'],
       links: [],
     },
   ],

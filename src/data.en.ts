@@ -1,4 +1,4 @@
-import type { SiteData } from './types'
+﻿import type { SiteData } from './types'
 
 export const dataEn: SiteData = {
   lang: 'en',
@@ -40,12 +40,12 @@ export const dataEn: SiteData = {
     switchTo: 'ไทย',
   },
   name: 'Sirunpat Boonma',
-  role: 'DevOps · Cyber Security · Software Engineering',
+  role: 'DevOps · Cyber Security',
   tagline: 'Computer Engineering student (year 3), Srinakharinwirot University',
-  openTo: 'Open to DevOps, Cyber Security and software internships',
+  openTo: 'Open to DevOps and Cyber Security internships',
   headline: 'I like to see the whole system first, then fix it one piece at a time',
   intro:
-    "I'm Fin. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security and software engineering, and I'm looking for an internship where I can look after a real system.",
+    "I'm Fin. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security, and I'm looking for an internship where I can look after a real system.",
   highlights: ['more than 5,000 automated tests', 'Top 50 finalists at the OIC InsurTech Award'],
   contacts: [
     { label: 'Email', href: 'mailto:sirunpatfn@gmail.com' },
@@ -64,6 +64,7 @@ export const dataEn: SiteData = {
       image: 'images/projects/signlearn.jpg',
       summary:
         'A video platform for deaf and hard-of-hearing viewers. Several AI models work together to transcribe speech, write Thai captions and match sign-language gestures, and a person makes the final call. I like this project because it needed thinking about the whole system, from the database and Docker to more than 5,000 automated tests. The code was developed with an AI agent (Claude Code) writing it under human approval. It is not deployed to a real server yet, and I have not run a penetration test on it.',
+      highlights: ['deaf and hard-of-hearing viewers', 'more than 5,000 automated tests'],
       stack: [
         'Next.js',
         'Express',
@@ -84,6 +85,7 @@ export const dataEn: SiteData = {
       name: 'TableNow',
       summary:
         'A restaurant table-booking system. Customers pick a table from the restaurant’s real floor plan, owners draw the plan and manage bookings themselves, and the system prevents double bookings for the same time slot.',
+      highlights: ['prevents double bookings'],
       stack: ['PHP', 'MySQL', 'JavaScript'],
       teamNote: 'Team project, course CPE204',
       links: [
@@ -96,6 +98,7 @@ export const dataEn: SiteData = {
       name: 'AI Lucent',
       summary:
         'A demo site for chest X-ray reading models. It compares DenseNet-121 with ConvNeXt-Tiny and shows Grad-CAM heatmaps. Mean AUROC is 0.818 and 0.820. For education only, not a diagnostic tool.',
+      highlights: ['DenseNet-121 with ConvNeXt-Tiny', 'Grad-CAM heatmaps'],
       stack: ['Python', 'FastAPI', 'PyTorch'],
       teamNote: 'Team project',
       links: [
@@ -108,6 +111,7 @@ export const dataEn: SiteData = {
       name: 'Tendonix',
       summary:
         'A web app for tracking recovery after knee surgery. It uses the camera and pose detection to measure the knee angle, and offers physiotherapy programs split by recovery stage.',
+      highlights: ['measure the knee angle'],
       stack: ['React', 'TensorFlow.js', 'Firebase'],
       teamNote: 'Pair project (2 people), course CPE121',
       links: [{ label: 'Code on GitHub', href: 'https://github.com/nottoio555/Tendonix' }],
@@ -122,6 +126,7 @@ export const dataEn: SiteData = {
       result: 'Top 50 Finalist (Aug 2026)',
       summary:
         'Team TOK ROB LAK built CareFall AI, a system that uses Computer Vision to watch an older person’s posture through a camera, estimate the risk of a fall and send an alert, so an insurer can prevent incidents instead of paying claims afterwards.',
+      highlights: ['estimate the risk of a fall and send an alert'],
       links: [],
     },
     {
@@ -131,6 +136,7 @@ export const dataEn: SiteData = {
       shortName: 'Storm Tiger CTF',
       summary:
         'Trained and competed in CTF on both the attack and the defense side. Analysed the Windows Registry for malware traces, inspected ICMP traffic with Wireshark, tested SQL injection, and used ffuf to find an exposed .git folder.',
+      highlights: ['both the attack and the defense side'],
       links: [],
     },
     {
@@ -139,6 +145,7 @@ export const dataEn: SiteData = {
       name: 'Cyber Security Camp',
       summary:
         'Practised digital forensics and steganography on damaged image files. Read the PNG structure in a hex editor, pulled out a file hidden at the end of an image, and checked metadata with ExifTool and CyberChef.',
+      highlights: ['pulled out a file hidden at the end of an image'],
       links: [],
     },
   ],
