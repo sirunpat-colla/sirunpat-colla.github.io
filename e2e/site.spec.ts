@@ -1,0 +1,113 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+const DESKTOP = { width: 1280, height: 900 }
+const PHONE = { width: 360, height: 740 }
+
+for (const [name, size] of [
+  ['desktop', DESKTOP],
+  ['phone', PHONE],
+] as const) {
+  test(`axe finds no serious or critical violations on ${name}`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await page.goto('/')
+    const results = await new AxeBuilder({ page }).analyze()
+    const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  })
+}
+
+test('phone: page does not scroll sideways', async ({ page }) => {
+  await page.setViewportSize(PHONE)
+  await page.goto('/')
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('phone: long unbroken text (a long URL or identifier) does not push the page wider', async ({
+  page,
+}) => {
+  await page.setViewportSize(PHONE)
+  await page.goto('/')
+  await page.evaluate(() => {
+    // Chromium breaks real Thai words on its own, so use an unbreakable run of
+    // characters, the case that actually overflows.
+    const long = 'ทดสอบ' + 'x'.repeat(220)
+    document
+      .querySelectorAll('.hero-intro, .project-featured p, .project-row p, .activity p, .learning-list li, .cert-list li, .skill-list li')
+      .forEach((el) => {
+        el.textContent = long
+      })
+  })
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('every request stays on the same origin', async ({ page }) => {
+  const foreign: string[] = []
+  page.on('request', (req) => {
+    if (new URL(req.url()).origin !== 'http://localhost:4173') foreign.push(req.url())
+  })
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  expect(foreign).toEqual([])
+})
+
+test('desktop: the skill map works with the keyboard only', async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  const target = page.getByRole('button', { name: 'SignLearn' })
+  let reached = false
+  for (let i = 0; i < 80 && !reached; i++) {
+    await page.keyboard.press('Tab')
+    reached = await target.evaluate((el) => el === document.activeElement)
+  }
+  expect(reached, 'Tab should reach the SignLearn button').toBe(true)
+  await page.keyboard.press('Enter')
+  await expect(target).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('path[data-source="signlearn"][data-skill="docker"]')).toHaveAttribute(
+    'data-active',
+    'true',
+  )
+})
+
+test('reduced motion: no transition or animation and no smooth scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const moving = await page.evaluate(() => {
+    const out: string[] = []
+    for (const el of document.querySelectorAll('*')) {
+      const s = getComputedStyle(el)
+      if (s.transitionDuration.split(',').some((d) => d.trim() !== '0s')) out.push(el.tagName)
+      if (s.animationDuration.split(',').some((d) => d.trim() !== '0s')) out.push(el.tagName)
+    }
+    return { moving: out, scroll: getComputedStyle(document.documentElement).scrollBehavior }
+  })
+  expect(moving.moving).toEqual([])
+  expect(moving.scroll).toBe('auto')
+})
+
+test('missing photos show the waiting box instead of a broken image', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByText('รอรูปจริง').first()).toBeVisible()
+  const broken = await page.evaluate(
+    () => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
+  )
+  expect(broken).toBe(0)
+})
+
+test('no console errors on load (missing photos aside)', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text())
+  })
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  expect(errors).toEqual([])
+})
