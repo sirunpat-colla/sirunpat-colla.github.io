@@ -1,6 +1,6 @@
 import type { SiteData } from './types'
 
-export { dataEn } from './data.en'
+export { dataEn } from './data.en.ts'
 
 export const dataTh: SiteData = {
   lang: 'th',
