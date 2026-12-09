@@ -65,7 +65,7 @@ describe.each(sets)('Resume (%s)', (lang, data) => {
 
   it('shows every project, with its team note, links and all its bullets', () => {
     const names = [...main.querySelectorAll('[data-project] h3')].map((h) => h.textContent)
-    expect(names).toEqual(data.projects.map((p) => t.projectNames[p.id] ?? p.name))
+    expect(names).toEqual(data.projects.map((p) => p.name))
     for (const p of data.projects) {
       expect(flat(main), p.id).toContain(p.teamNote)
       for (const b of t.bullets[p.id]) expect(flat(main), p.id).toContain(b)

@@ -36,8 +36,6 @@ export type CvText = {
   bullets: Record<string, string[]>
   /** One line per activity, in place of the site's longer summary. */
   activityLines: Record<string, string>
-  /** Project names the CV prints in place of the site's (the site card says "This website"). */
-  projectNames: Record<string, string>
   roles: Record<Role, RoleCv>
 }
 
@@ -113,7 +111,6 @@ export const CV_TEXT: Record<Lang, CvText> = {
         'My portfolio site: typed Thai and English data, tests that both versions state the same facts, accessibility checks, tested and deployed to GitHub Pages by GitHub Actions on every push.',
       ],
     },
-    projectNames: { 'portfolio-site': 'My Portfolio Web' },
     activityLines: {
       'oic-insurtech': 'Team TOK ROB LAK built CareFall AI, which estimates the risk of a fall from a camera.',
       'ctf-bootcamp': 'Attack and defense practice: Windows Registry forensics, ICMP traffic in Wireshark, SQL injection, an exposed .git folder found with ffuf.',
@@ -201,7 +198,6 @@ export const CV_TEXT: Record<Lang, CvText> = {
         'เว็บพอร์ตโฟลิโอของฉัน: ข้อมูลไทยและอังกฤษที่มีชนิดข้อมูลกำกับ เทสต์ตรวจว่าสองภาษาบอกข้อเท็จจริงตรงกัน ตรวจ accessibility และทดสอบกับ deploy ขึ้น GitHub Pages ด้วย GitHub Actions ทุกครั้งที่ push',
       ],
     },
-    projectNames: { 'portfolio-site': 'เว็บพอร์ตโฟลิโอของฉัน' },
     activityLines: {
       'oic-insurtech': 'ทีม TOK ROB LAK สร้าง CareFall AI ประเมินความเสี่ยงการล้มจากกล้อง',
       'ctf-bootcamp': 'ฝึกทั้งฝั่งโจมตีและป้องกัน: วิเคราะห์ Windows Registry, ดูทราฟฟิก ICMP ด้วย Wireshark, ทดสอบ SQL injection, หาโฟลเดอร์ .git ที่เปิดทิ้งไว้ด้วย ffuf',

@@ -76,7 +76,7 @@ export function renderResume(data: SiteData, lang: Lang, o: CvOptions): string {
     .map((p) => {
       const sub = [esc(p.stack.join(', ')), ...p.links.map(projectLink)].join(' · ')
       return `<div class="entry" data-project>
-  <div class="row"><h3>${esc(t.projectNames[p.id] ?? p.name)}</h3><span class="meta">${esc(p.teamNote)}</span></div>
+  <div class="row"><h3>${esc(p.name)}</h3><span class="meta">${esc(p.teamNote)}</span></div>
   <p class="sub">${sub}</p>
   <ul>${t.bullets[p.id].map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
 </div>`

@@ -129,7 +129,7 @@ export const dataEn: SiteData = {
     {
       id: 'portfolio-site',
       kind: 'project',
-      name: 'This website',
+      name: 'My Portfolio Web',
       summary:
         'The site you are reading. The text lives in typed data files in Thai and English, and tests check that both versions state the same facts. The browser tests include accessibility checks, and the page works with a keyboard and with reduced motion. The code was written with an AI agent (Claude Code) under my direction. Every push runs the tests and deploys it with GitHub Actions.',
       highlights: ['tests check that both versions state the same facts'],

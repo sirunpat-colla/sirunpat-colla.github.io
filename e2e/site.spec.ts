@@ -317,7 +317,7 @@ test('this website is listed as a project, laid out two by two', async ({ page }
   await page.goto('/')
   const rows = page.locator('#projects .project-row')
   await expect(rows).toHaveCount(4)
-  await expect(page.getByRole('heading', { level: 3, name: 'This website' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'My Portfolio Web' })).toBeVisible()
   const box = async (i: number) => (await rows.nth(i).boundingBox())!
   const [a, b, c] = [await box(0), await box(1), await box(2)]
   expect(b.x).toBeGreaterThan(a.x + 50) // second card sits beside the first
@@ -388,7 +388,7 @@ test('graph: pressing a project lights its lines and lists the skills it used', 
   await page.setViewportSize(DESKTOP)
   await page.goto('/')
   await page.getByRole('button', { name: 'Graph', exact: true }).click()
-  await page.getByRole('button', { name: 'This website' }).click()
+  await page.getByRole('button', { name: 'My Portfolio Web' }).click()
   await expect(page.locator('path[data-source="portfolio-site"][data-active="true"]')).toHaveCount(6)
   await expect(page.getByRole('region', { name: 'Details' })).toContainText('Uses 6 skills')
 })

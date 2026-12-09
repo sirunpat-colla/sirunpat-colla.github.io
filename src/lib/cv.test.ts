@@ -3,6 +3,7 @@ import { dataEn, dataTh } from '../data'
 import type { Lang, SiteData } from '../types'
 import { CV_TEXT, ROLES, ROLE_FOLDER, type Role } from './cv.content'
 import { renderCv } from './cv'
+import { renderResume } from './resume'
 
 const sets: [Lang, SiteData][] = [
   ['en', dataEn],
@@ -78,7 +79,7 @@ describe.each(sets.flatMap(([lang, data]) => ROLES.map((role) => [lang, role, da
 
     it('shows the projects this role picks, in its order, with team note and bullets', () => {
       const names = [...doc.querySelectorAll('[data-project] h3')].map((h) => h.textContent)
-      expect(names).toEqual(cfg.projects.map((id) => CV_TEXT[lang].projectNames[id] ?? data.projects.find((p) => p.id === id)!.name))
+      expect(names).toEqual(cfg.projects.map((id) => data.projects.find((p) => p.id === id)!.name))
       for (const id of cfg.projects) {
         const p = data.projects.find((x) => x.id === id)!
         expect(plain, id).toContain(p.teamNote)
@@ -153,10 +154,13 @@ describe.each(sets.flatMap(([lang, data]) => ROLES.map((role) => [lang, role, da
 )
 
 describe('CV wording', () => {
-  it('calls the portfolio project My Portfolio Web on the CV, in English and Thai', () => {
-    expect(CV_TEXT.en.projectNames['portfolio-site']).toBe('My Portfolio Web')
-    expect(CV_TEXT.th.projectNames['portfolio-site']).toBe('เว็บพอร์ตโฟลิโอของฉัน')
-    expect(renderCv(dataEn, 'en', 'devops', opts)).not.toContain('This website')
+  it('calls the portfolio project My Portfolio Web everywhere: on the site, the CV and the resume, in English and Thai', () => {
+    const name = (d: SiteData) => d.projects.find((p) => p.id === 'portfolio-site')!.name
+    expect(name(dataEn)).toBe('My Portfolio Web')
+    expect(name(dataTh)).toBe('เว็บพอร์ตโฟลิโอของฉัน')
+    expect(renderCv(dataEn, 'en', 'devops', opts)).toContain('My Portfolio Web')
+    expect(renderResume(dataEn, 'en', opts)).toContain('My Portfolio Web')
+    expect(JSON.stringify(dataEn)).not.toContain('This website')
   })
 
   it('fills the Cybersecurity CV with the same five projects as the others, security work first', () => {
