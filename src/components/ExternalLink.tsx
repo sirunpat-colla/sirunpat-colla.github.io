@@ -1,15 +1,21 @@
 import type { ReactNode } from 'react'
 
-type Props = { href: string; children: ReactNode; className?: string }
+type Props = {
+  href: string
+  children: ReactNode
+  className?: string
+  'aria-label'?: string
+}
 
-/** https links open in a new tab; mailto links stay in place. */
-export function ExternalLink({ href, children, className }: Props) {
-  const external = href.startsWith('https://')
+/** Everything opens in a new tab except mail and in-page links, so a PDF never replaces the portfolio. */
+export function ExternalLink({ href, children, className, 'aria-label': ariaLabel }: Props) {
+  const staysHere = href.startsWith('mailto:') || href.startsWith('#')
   return (
     <a
       href={href}
       className={className}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      aria-label={ariaLabel}
+      {...(staysHere ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
     >
       {children}
     </a>

@@ -1,4 +1,4 @@
-﻿import { render, screen, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { dataEn, dataTh as data } from '../data'
 import { Activities } from './Activities'
@@ -49,11 +49,63 @@ describe('Education', () => {
     const want =
       'AWS Generative AI Foundation Program · KIRO Challenge, Certificate of Achievement · ERT · พ.ย. 2026'
     const items = within(screen.getByRole('list', { name: 'ใบเซอร์' })).getAllByRole('listitem')
-    expect(items.map((li) => li.textContent)).toContain(want)
+    expect(items.map((li) => li.querySelector('.cert-line')?.textContent)).toContain(want)
   })
 
   it('labels the certificate list in English for the English data', () => {
     render(<Education data={dataEn} />)
     expect(screen.getByRole('list', { name: 'Certificates' })).toBeInTheDocument()
+  })
+})
+
+const CERT_FILE = {
+  'oic-insurtech': 'certs/oic-insurtech-award-2026.pdf',
+  'cyber-camp': 'certs/cyber-security-camp-2026.jpg',
+} as const
+
+describe.each([
+  ['th', data],
+  ['en', dataEn],
+] as const)('Certificate links (%s)', (_lang, d) => {
+  it('links the OIC and Cyber Security Camp activities to their certificate files', () => {
+    render(<Activities data={d} />)
+    for (const [id, href] of Object.entries(CERT_FILE)) {
+      const a = d.activities.find((x) => x.id === id)!
+      const item = screen.getByRole('heading', { level: 3, name: a.name }).closest('li')!
+      const link = within(item).getByRole('link', { name: d.ui.certificate.label(a.name) })
+      expect(link).toHaveAttribute('href', href)
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveTextContent(d.ui.certificate.view)
+    }
+  })
+
+  it('shows no certificate link where there is no certificate (Storm Tiger CTF)', () => {
+    render(<Activities data={d} />)
+    const a = d.activities.find((x) => x.id === 'ctf-bootcamp')!
+    const item = screen.getByRole('heading', { level: 3, name: a.name }).closest('li')!
+    expect(within(item).queryAllByRole('link')).toEqual([])
+  })
+
+  it('links the AWS and OIC certificates in the list, and leaves the wording as it was', () => {
+    render(<Education data={d} />)
+    const items = within(screen.getByRole('list', { name: d.ui.certificatesLabel })).getAllByRole('listitem')
+    const want = [
+      ['AWS Generative AI Foundation Program', 'certs/aws-kiro-challenge-2026.pdf'],
+      ['OIC InsurTech Award 2026', 'certs/oic-insurtech-award-2026.pdf'],
+    ]
+    for (const [start, href] of want) {
+      const li = items.find((x) => x.querySelector('.cert-line')?.textContent?.startsWith(start))!
+      const cert = d.certificates.find((c) => c.name.startsWith(start))!
+      const link = within(li).getByRole('link', { name: d.ui.certificate.label(cert.name) })
+      expect(link).toHaveAttribute('href', href)
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveTextContent(d.ui.certificate.view)
+    }
+  })
+
+  it('renders no link for a certificate that has no file', () => {
+    const noFiles = { ...d, certificates: d.certificates.map((c) => ({ ...c, href: undefined })) }
+    render(<Education data={noFiles} />)
+    expect(within(screen.getByRole('list', { name: d.ui.certificatesLabel })).queryAllByRole('link')).toEqual([])
   })
 })

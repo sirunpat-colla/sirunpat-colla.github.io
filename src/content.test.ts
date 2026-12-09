@@ -1,4 +1,6 @@
-﻿import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
 import { content } from './content'
 import { validateData } from './lib/skillMap'
 import type { SiteData } from './types'
@@ -121,6 +123,27 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
+  it('points every certificate link at a file that exists, by a relative path', () => {
+    const hrefs = [
+      ...data.activities.map((a) => a.certificate),
+      ...data.certificates.map((c) => c.href),
+    ].filter((h): h is string => !!h)
+    expect(hrefs.sort()).toEqual([
+      'certs/aws-kiro-challenge-2026.pdf',
+      'certs/cyber-security-camp-2026.jpg',
+      'certs/oic-insurtech-award-2026.pdf',
+      'certs/oic-insurtech-award-2026.pdf',
+    ])
+    for (const h of hrefs) expect(existsSync(join('public', h)), h).toBe(true) // GitHub Pages needs no leading slash
+  })
+
+  it('words the certificate link so its accessible name starts with the visible text', () => {
+    const { view, label } = data.ui.certificate
+    expect(view.length).toBeGreaterThan(0)
+    expect(label('OIC').startsWith(view)).toBe(true)
+    expect(label('OIC')).toContain('OIC')
+  })
+
   it('does not name software engineering as a target (taken out for now)', () => {
     const target = `${data.role} ${data.openTo} ${data.intro}`
     expect(target).not.toMatch(/software|ซอฟต์แวร์/i)
@@ -168,7 +191,8 @@ describe('English and Thai carry the same facts', () => {
       role: d.role,
       resume: d.resumeHref,
       gpax: d.education.gpax,
-      certs: d.certificates.length,
+      certs: d.certificates.map((c) => c.href),
+      activityCerts: d.activities.map((a) => [a.id, a.certificate]),
     })
     expect(facts(en)).toEqual(facts(th))
   })

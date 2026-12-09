@@ -1,4 +1,4 @@
-﻿export type Link = { label: string; href: string }
+export type Link = { label: string; href: string }
 
 export type Source = {
   id: string
@@ -26,6 +26,8 @@ export type Activity = Source & {
   /** Phrases inside summary to mark; each must occur exactly once. */
   highlights: string[]
   result?: string
+  /** Relative path of the certificate file in public/, if there is one. */
+  certificate?: string
   links: Link[]
 }
 
@@ -46,7 +48,13 @@ export type Skill = {
   selfTaught?: boolean
 }
 
-export type Certificate = { name: string; issuer: string; date: string }
+export type Certificate = {
+  name: string
+  issuer: string
+  date: string
+  /** Relative path of the certificate file in public/, if there is one. */
+  href?: string
+}
 
 export type Lang = 'en' | 'th'
 
@@ -75,6 +83,12 @@ export type Ui = {
   contact: { headline: string; copy: string; copied: string; listLabel: string }
   footer: string
   certificatesLabel: string
+  certificate: {
+    /** Visible link text. */
+    view: string
+    /** Accessible name of one link; it must start with the visible text. */
+    label: (subject: string) => string
+  }
   skills: {
     lead: string
     graphLead: string

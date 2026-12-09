@@ -526,6 +526,24 @@ mark {
   border-top: 1px solid var(--line);
 }
 
+/* The certificate line, then its link on the same line when there is room. */
+.cert-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+}
+
+.cert-link {
+  flex: none;
+  font-weight: 700;
+}
+
+.activity .cert-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
 /* ---------- contact ---------- */
 .contact-grid {
   display: grid;

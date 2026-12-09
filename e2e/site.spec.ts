@@ -1,4 +1,4 @@
-﻿import AxeBuilder from '@axe-core/playwright'
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const DESKTOP = { width: 1280, height: 900 }
@@ -211,4 +211,28 @@ test('projects and activities carry highlighted phrases, and the hero no longer 
   await expect(page.locator('#projects mark').first()).toHaveText('deaf and hard-of-hearing viewers')
   await expect(page.locator('.hero-role')).toHaveText('DevOps · Cyber Security')
   await expect(page.locator('.open-to').first()).toHaveText('Open to DevOps and Cyber Security internships')
+})
+
+test('certificate links open the real files in a new tab', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const links = page.locator('a.cert-link')
+  await expect(links).toHaveCount(4)
+  const expected: Record<string, string> = {
+    'certs/oic-insurtech-award-2026.pdf': 'application/pdf',
+    'certs/aws-kiro-challenge-2026.pdf': 'application/pdf',
+    'certs/cyber-security-camp-2026.jpg': 'image/jpeg',
+  }
+  for (let i = 0; i < 4; i++) {
+    const href = (await links.nth(i).getAttribute('href'))!
+    expect(Object.keys(expected), href).toContain(href)
+    const res = await page.request.get(href)
+    expect(res.status(), href).toBe(200)
+    expect(res.headers()['content-type'], href).toContain(expected[href])
+  }
+  const popup = context.waitForEvent('page')
+  await page.getByRole('link', { name: 'View certificate: Cyber Security Camp' }).click()
+  const opened = await popup
+  expect(opened.url()).toContain('certs/cyber-security-camp-2026.jpg')
+  expect(page.url()).not.toContain('certs/')
 })

@@ -1,4 +1,5 @@
 import type { SiteData } from '../types'
+import { CertificateLink } from './CertificateLink'
 import { Section } from './Section'
 
 export function Education({ data }: { data: SiteData }) {
@@ -14,7 +15,10 @@ export function Education({ data }: { data: SiteData }) {
       </div>
       <ul className="cert-list" aria-label={data.ui.certificatesLabel}>
         {certificates.map((c) => (
-          <li key={c.name}>{`${c.name} · ${c.issuer} · ${c.date}`}</li>
+          <li key={c.name}>
+            <span className="cert-line">{`${c.name} · ${c.issuer} · ${c.date}`}</span>
+            {c.href && <CertificateLink href={c.href} subject={c.name} ui={data.ui.certificate} />}
+          </li>
         ))}
       </ul>
     </Section>

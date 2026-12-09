@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { SiteData } from '../types'
+import { CertificateLink } from './CertificateLink'
 import { ExternalLink } from './ExternalLink'
 import { Highlighted } from './Highlighted'
 import { Section } from './Section'
@@ -20,6 +21,9 @@ export function Activities({ data }: { data: SiteData }) {
                 {l.label}
               </ExternalLink>
             ))}
+            {a.certificate && (
+              <CertificateLink href={a.certificate} subject={a.name} ui={data.ui.certificate} />
+            )}
           </li>
         ))}
       </ul>

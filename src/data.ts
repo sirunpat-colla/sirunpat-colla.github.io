@@ -1,4 +1,4 @@
-﻿import type { SiteData } from './types'
+import type { SiteData } from './types'
 
 export { dataEn } from './data.en'
 
@@ -33,6 +33,10 @@ export const dataTh: SiteData = {
     },
     footer: 'สร้างด้วย Vite, React และ TypeScript ทดสอบด้วย Vitest และ Playwright',
     certificatesLabel: 'ใบเซอร์',
+    certificate: {
+      view: 'ดูใบเซอร์',
+      label: (subject) => `ดูใบเซอร์: ${subject}`,
+    },
     skills: {
       lead: 'ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ',
       graphLead: 'กดชื่อโปรเจกต์ เพื่อดูว่าเส้นไหนโยงไปที่ทักษะอะไร',
@@ -129,6 +133,7 @@ export const dataTh: SiteData = {
       summary:
         'ทีม TOK ROB LAK ทำ CareFall AI ระบบที่ใช้ Computer Vision ดูท่าทางผู้สูงอายุผ่านกล้อง ประเมินความเสี่ยงการล้มและแจ้งเตือน เพื่อให้บริษัทประกันป้องกันก่อนเกิดเหตุแทนการจ่ายเคลมทีหลัง',
       highlights: ['ประเมินความเสี่ยงการล้มและแจ้งเตือน'],
+      certificate: 'certs/oic-insurtech-award-2026.pdf',
       links: [],
     },
     {
@@ -148,6 +153,7 @@ export const dataTh: SiteData = {
       summary:
         'ฝึก digital forensics และ steganography กับไฟล์ภาพที่เสียหาย แกะโครงสร้างไฟล์ PNG ด้วย Hex editor ดึงไฟล์ที่ซ่อนอยู่ท้ายภาพ และดู metadata ด้วย ExifTool และ CyberChef',
       highlights: ['ดึงไฟล์ที่ซ่อนอยู่ท้ายภาพ'],
+      certificate: 'certs/cyber-security-camp-2026.jpg',
       links: [],
     },
   ],
@@ -239,11 +245,13 @@ export const dataTh: SiteData = {
       name: 'AWS Generative AI Foundation Program · KIRO Challenge, Certificate of Achievement',
       issuer: 'ERT',
       date: 'พ.ย. 2026',
+      href: 'certs/aws-kiro-challenge-2026.pdf',
     },
     {
       name: 'OIC InsurTech Award 2026 · Certificate of Completion (50 Finalist Teams)',
       issuer: 'สำนักงาน คปภ. ร่วมกับ Center of InsurTech Thailand',
       date: 'ส.ค. 2026',
+      href: 'certs/oic-insurtech-award-2026.pdf',
     },
   ],
 }

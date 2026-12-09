@@ -1,4 +1,4 @@
-﻿import type { SiteData } from './types'
+import type { SiteData } from './types'
 
 export const dataEn: SiteData = {
   lang: 'en',
@@ -31,6 +31,10 @@ export const dataEn: SiteData = {
     },
     footer: 'Built with Vite, React and TypeScript. Tested with Vitest and Playwright.',
     certificatesLabel: 'Certificates',
+    certificate: {
+      view: 'View certificate',
+      label: (subject) => `View certificate: ${subject}`,
+    },
     skills: {
       lead: 'Where each skill came from. There are two ways to look.',
       graphLead: 'Press a project to see which lines lead to which skills.',
@@ -127,6 +131,7 @@ export const dataEn: SiteData = {
       summary:
         'Team TOK ROB LAK built CareFall AI, a system that uses Computer Vision to watch an older person’s posture through a camera, estimate the risk of a fall and send an alert, so an insurer can prevent incidents instead of paying claims afterwards.',
       highlights: ['estimate the risk of a fall and send an alert'],
+      certificate: 'certs/oic-insurtech-award-2026.pdf',
       links: [],
     },
     {
@@ -146,6 +151,7 @@ export const dataEn: SiteData = {
       summary:
         'Practised digital forensics and steganography on damaged image files. Read the PNG structure in a hex editor, pulled out a file hidden at the end of an image, and checked metadata with ExifTool and CyberChef.',
       highlights: ['pulled out a file hidden at the end of an image'],
+      certificate: 'certs/cyber-security-camp-2026.jpg',
       links: [],
     },
   ],
@@ -237,11 +243,13 @@ export const dataEn: SiteData = {
       name: 'AWS Generative AI Foundation Program · KIRO Challenge, Certificate of Achievement',
       issuer: 'ERT',
       date: 'Nov 2026',
+      href: 'certs/aws-kiro-challenge-2026.pdf',
     },
     {
       name: 'OIC InsurTech Award 2026 · Certificate of Completion (50 Finalist Teams)',
       issuer: 'Office of the Insurance Commission (OIC) with Center of InsurTech Thailand',
       date: 'Aug 2026',
+      href: 'certs/oic-insurtech-award-2026.pdf',
     },
   ],
 }
