@@ -159,6 +159,26 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     expect(label('OIC')).toContain('OIC')
   })
 
+  it('says how a skill was used only for a source it came from, in plain words with no claims', () => {
+    let notes = 0
+    for (const s of data.skills) {
+      for (const [src, note] of Object.entries(s.usage ?? {})) {
+        notes++
+        expect(s.sources, `${s.id} -> ${src}`).toContain(src)
+        expect(note.trim().length, `${s.id} -> ${src}`).toBeGreaterThan(10)
+        expect(note, `${s.id} -> ${src}`).not.toMatch(BANNED_CLAIM[lang])
+      }
+    }
+    expect(notes).toBeGreaterThanOrEqual(12)
+  })
+
+  it('keeps the self-taught skills free of sources and notes', () => {
+    for (const s of data.skills.filter((x) => x.selfTaught)) {
+      expect(s.sources).toEqual([])
+      expect(s.usage).toBeUndefined()
+    }
+  })
+
   it('does not name software engineering as a target (taken out for now)', () => {
     const target = `${data.role} ${data.openTo} ${data.intro}`
     expect(target).not.toMatch(/software|ซอฟต์แวร์/i)
@@ -187,7 +207,13 @@ describe('English and Thai carry the same facts', () => {
     const marked = (d: SiteData) => [...d.projects, ...d.activities].map((x) => [x.id, x.highlights.length])
     expect(marked(en)).toEqual(marked(th))
     const shape = (d: SiteData) =>
-      d.skills.map((s) => ({ id: s.id, group: s.group, sources: s.sources, selfTaught: !!s.selfTaught }))
+      d.skills.map((s) => ({
+        id: s.id,
+        group: s.group,
+        sources: s.sources,
+        selfTaught: !!s.selfTaught,
+        usage: Object.keys(s.usage ?? {}).sort(),
+      }))
     expect(shape(en)).toEqual(shape(th))
   })
 

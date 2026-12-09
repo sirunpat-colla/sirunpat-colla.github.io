@@ -10,7 +10,7 @@ export function Activities({ data }: { data: SiteData }) {
     <Section id="activities" number="03" title={data.ui.sections.activities}>
       <ul className="activity-list">
         {data.activities.map((a, i) => (
-          <li key={a.id} className="activity" style={{ '--i': i } as CSSProperties}>
+          <li key={a.id} id={`activity-${a.id}`} className="activity" style={{ '--i': i } as CSSProperties}>
             <h3>{a.name}</h3>
             {a.result && <p className="activity-result stamp">{a.result}</p>}
             <p>

@@ -399,32 +399,224 @@ mark {
   transform: rotate(180deg);
 }
 
-.skill-panel {
-  margin: 0.25rem 0 0.5rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
-  font-size: 0.9375rem;
+/* Icons: brand logos keep their colour, line icons follow the text colour */
+.skill-icon {
+  display: inline-flex;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
-/* Graph: compact, left-aligned block instead of stretching across the page */
+.skill-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* A small shape per group, so the groups differ without relying on colour */
+.group-mark {
+  display: inline-block;
+  flex: none;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  background: var(--ink);
+}
+.group-mark[data-group='devops'] {
+  border-radius: 50%;
+}
+.group-mark[data-group='security'] {
+  border-radius: 0;
+}
+.group-mark[data-group='backend'] {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.group-mark[data-group='frontend'] {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.group-mark[data-group='language'] {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+.group-mark[data-group='ai'] {
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+}
+.group-mark[data-group='testing'] {
+  border-radius: 50%;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* The explanation card, shared by the Index (under a row) and the Graph (beside it) */
+.skill-detail {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: rgb(226 67 31 / 0.05);
+}
+
+.sd-head {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.sd-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.sd-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sd-jump {
+  width: fit-content;
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sd-cards {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sd-cards li {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.sd-cards a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sd-cards p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sd-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+/* Graph: skills on the left, projects on the right, curved lines between them,
+   and the explanation beside the list where it stays in view while you scroll. */
+.skill-graph-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.sg-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .skill-graph {
   display: grid;
-  grid-template-columns: 170px 110px minmax(0, 300px);
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 1rem;
+  grid-template-columns: minmax(230px, 300px) minmax(80px, 1fr) minmax(150px, 200px);
+  width: 100%;
+  max-width: 780px;
 }
 
-.sg-sources,
-.sg-skills {
+.sg-skills,
+.sg-sources {
   position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.sg-source {
+.sg-skills li,
+.sg-sources li {
   position: absolute;
   left: 0;
   right: 0;
+}
+
+/* Dimmed on the button, not the li: the entrance animation holds the li at full opacity. */
+.sg-skills li.is-dim > button,
+.sg-sources li.is-dim > button {
+  opacity: 0.4;
+}
+
+.sg-skill,
+.sg-source {
+  transition: opacity 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.sg-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.5rem;
+  border: 0;
+  border-bottom: 1px dotted var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sg-skill:hover {
+  background: rgb(226 67 31 / 0.07);
+}
+
+.sg-skill[aria-pressed='true'],
+.sg-skills li.is-active .sg-skill {
+  background: rgb(226 67 31 / 0.14);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.sg-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-source {
+  width: 100%;
+  height: 100%;
   padding: 0 0.75rem;
   border: 2px solid var(--ink);
   background: var(--bg);
@@ -448,9 +640,15 @@ mark {
   color: var(--bg);
 }
 
+.sg-sources li.is-active .sg-source {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
 .sg-lines {
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .sg-lines path {
@@ -465,29 +663,42 @@ mark {
   stroke-width: 2.5;
 }
 
-.sg-skills li {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.1;
+.sg-detail {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 5px 5px 0 var(--line);
 }
 
-.sg-skills li.is-dim {
+.sg-detail .skill-detail {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.sd-empty {
+  margin: 0;
   color: var(--muted);
-}
-
-.sg-skills li.is-active {
-  color: var(--accent-ink);
-  font-weight: 700;
 }
 
 @media (max-width: 1000px) {
   .skill-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* One column: the explanation goes first and stays pinned to the top of the screen. */
+  .skill-graph-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sg-detail {
+    order: -1;
+    top: 0;
+    z-index: 2;
+    max-height: 45vh;
   }
 }
 
@@ -500,8 +711,7 @@ mark {
     display: grid;
   }
   .skill-toggle,
-  .graph-lead,
-  .skill-graph {
+  .skill-graph-wrap {
     display: none;
   }
 }
@@ -772,14 +982,6 @@ mark {
   color: var(--bg);
 }
 
-.skill-tag {
-  padding: 0 0.5rem;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-
 .skill-count::after {
   display: inline-block;
 }
@@ -932,11 +1134,12 @@ mark {
 }
 
 .sg-source:active,
+.sg-skill:active,
 .skill-toggle button:active {
   transform: scale(0.97);
 }
 
-.skill-panel {
+.skill-detail {
   animation: drop 0.25s ease-out;
 }
 
@@ -944,7 +1147,8 @@ mark {
   animation: wipe 1s cubic-bezier(0.3, 0.6, 0.2, 1) both;
 }
 
-.sg-skills li {
+.sg-skills li,
+.sg-sources li {
   animation: rise 0.4s ease-out both;
   animation-delay: calc(var(--i, 0) * 18ms + 150ms);
 }

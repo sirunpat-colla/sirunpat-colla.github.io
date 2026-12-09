@@ -73,3 +73,13 @@ describe('Projects highlights', () => {
     }
   })
 })
+describe('Projects anchors', () => {
+  it('gives every project a card the skill panels can link to', () => {
+    const { container } = render(<Projects data={data} />)
+    for (const p of data.projects) {
+      const card = container.querySelector(`#project-${p.id}`)
+      expect(card, p.id).not.toBeNull()
+      expect(within(card as HTMLElement).getByRole('heading', { level: 3, name: p.name })).toBeInTheDocument()
+    }
+  })
+})

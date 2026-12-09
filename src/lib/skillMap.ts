@@ -14,6 +14,13 @@ export function skillsOf(d: SiteData, sourceId: string): Skill[] {
   return d.skills.filter((s) => s.sources.includes(sourceId))
 }
 
+/** Where a source's card sits on the page. */
+export const anchorOf = (s: Source): string => `#${s.kind}-${s.id}`
+
+/** Which section to send the reader to: Work if any source is a project, else Activities. */
+export const jumpTarget = (sources: Source[]): 'projects' | 'activities' =>
+  sources.some((s) => s.kind === 'project') ? 'projects' : 'activities'
+
 const SAFE_HREF = /^(https:\/\/|mailto:)/
 
 /** Returns a list of problems in the data; an empty list means it is valid. */
@@ -37,6 +44,11 @@ export function validateData(d: SiteData): string[] {
     }
     if (skill.sources.length === 0) {
       problems.push(`skill "${skill.id}" has no source project or activity`)
+    }
+    for (const src of Object.keys(skill.usage ?? {})) {
+      if (!skill.sources.includes(src)) {
+        problems.push(`skill "${skill.id}" has a usage note for "${src}", which is not one of its sources`)
+      }
     }
     for (const src of skill.sources) {
       if (!sourceIds.has(src)) {

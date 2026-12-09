@@ -46,6 +46,8 @@ export type Skill = {
   group: SkillGroup
   sources: string[]
   selfTaught?: boolean
+  /** How the skill was used in a source, by source id. Only written where the site already states it. */
+  usage?: Record<string, string>
 }
 
 export type Certificate = {
@@ -92,7 +94,11 @@ export type Ui = {
   skills: {
     lead: string
     graphLead: string
-    selfTaught: string
+    detail: string
+    usedIn: (count: number) => string
+    uses: (count: number) => string
+    seeWork: string
+    seeActivities: string
     /** Accessible name of a count button; it must start with the visible number. */
     open: (count: number, name: string) => string
   }

@@ -120,3 +120,13 @@ describe.each([
     expect(stamps.map((s) => s.textContent)).toEqual([d.activities.find((a) => a.id === 'oic-insurtech')!.result])
   })
 })
+describe('Activities anchors', () => {
+  it('gives every activity a card the skill panels can link to', () => {
+    const { container } = render(<Activities data={data} />)
+    for (const a of data.activities) {
+      const card = container.querySelector(`#activity-${a.id}`)
+      expect(card, a.id).not.toBeNull()
+      expect(within(card as HTMLElement).getByRole('heading', { level: 3, name: a.name })).toBeInTheDocument()
+    }
+  })
+})

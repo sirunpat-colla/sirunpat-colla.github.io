@@ -51,3 +51,7 @@ npm run test:e2e   # เทสต์ในเบราว์เซอร์ (Pla
 4. ดูแท็บ Actions ถ้า job `test` และ `deploy` เป็นสีเขียว เว็บขึ้นแล้ว ที่อยู่เว็บอยู่ในหน้า Settings → Pages
 
 workflow อยู่ที่ `.github/workflows/deploy.yml` ทำงานเมื่อ push เข้า `main`: เช็กชนิดข้อมูล รันเทสต์ build และรันเทสต์เบราว์เซอร์ ผ่านทั้งหมดจึง deploy
+
+## Credits
+
+Skill logos come from [Simple Icons](https://simpleicons.org) (CC0), bundled into the build so the page makes no outside requests. Line icons for techniques without a logo are drawn by hand in `src/lib/skillIcons.ts`.

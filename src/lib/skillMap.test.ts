@@ -1,7 +1,7 @@
 ﻿import { describe, expect, it } from 'vitest'
 import { dataTh as data } from '../data'
 import type { SiteData } from '../types'
-import { skillsOf, sourcesOf, validateData } from './skillMap'
+import { anchorOf, jumpTarget, skillsOf, sourcesOf, validateData } from './skillMap'
 
 // structuredClone cannot copy the interface functions, so clone the content
 // part and share the (never mutated) interface strings.
@@ -41,6 +41,20 @@ describe('validateData', () => {
     expect(validateData(d).join('\n')).toContain('ghost-project')
   })
 
+  it('reports a usage note for a source the skill did not come from', () => {
+    const d = clone()
+    d.skills.find((s) => s.id === 'docker')!.usage = { 'oic-insurtech': 'Used it for something long enough' }
+    const problems = validateData(d).join('\n')
+    expect(problems).toContain('docker')
+    expect(problems).toContain('oic-insurtech')
+  })
+
+  it('accepts a usage note for a source the skill came from', () => {
+    const d = clone()
+    d.skills.find((s) => s.id === 'docker')!.usage = { signlearn: 'Runs the services together' }
+    expect(validateData(d)).toEqual([])
+  })
+
   it('reports a self-taught skill that has sources', () => {
     const d = clone()
     const linux = d.skills.find((s) => s.id === 'linux')!
@@ -64,5 +78,20 @@ describe('validateData', () => {
     const d = clone()
     for (const s of d.skills) s.sources = s.sources.filter((x) => x !== 'tendonix')
     expect(validateData(d).join('\n')).toContain('tendonix')
+  })
+})
+
+describe('anchorOf / jumpTarget', () => {
+  const all = [...data.projects, ...data.activities]
+
+  it('points a project at its project card and an activity at its activity card', () => {
+    expect(anchorOf(all.find((s) => s.id === 'signlearn')!)).toBe('#project-signlearn')
+    expect(anchorOf(all.find((s) => s.id === 'cyber-camp')!)).toBe('#activity-cyber-camp')
+  })
+
+  it('sends the reader to Work if any source is a project, otherwise to Activities', () => {
+    expect(jumpTarget(sourcesOf(data, 'wireshark'))).toBe('activities')
+    expect(jumpTarget(sourcesOf(data, 'pose-estimation'))).toBe('projects') // Tendonix + OIC
+    expect(jumpTarget(sourcesOf(data, 'docker'))).toBe('projects')
   })
 })

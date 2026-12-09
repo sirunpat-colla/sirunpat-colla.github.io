@@ -32,7 +32,7 @@ export function Projects({ data }: { data: SiteData }) {
   return (
     <Section id="projects" number="01" title={data.ui.sections.projects}>
       {featured.map((p) => (
-        <article key={p.id} className="project-featured">
+        <article key={p.id} id={`project-${p.id}`} className="project-featured">
           <div className="project-featured-text">
             <h3>{p.name}</h3>
             <p>
@@ -52,7 +52,7 @@ export function Projects({ data }: { data: SiteData }) {
 
       <ul className="project-rows">
         {rest.map((p, i) => (
-          <li key={p.id} className="project-row" style={{ '--i': i } as CSSProperties}>
+          <li key={p.id} id={`project-${p.id}`} className="project-row" style={{ '--i': i } as CSSProperties}>
             <h3>{p.name}</h3>
             <p>
               <Highlighted text={p.summary} phrases={p.highlights} />

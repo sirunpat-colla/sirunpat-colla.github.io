@@ -88,7 +88,7 @@ test('desktop: the Graph view works with the keyboard only', async ({ page }) =>
   await page.getByRole('button', { name: 'Graph', exact: true }).click()
   const target = page.getByRole('button', { name: 'SignLearn' })
   let reached = false
-  for (let i = 0; i < 80 && !reached; i++) {
+  for (let i = 0; i < 160 && !reached; i++) {
     await page.keyboard.press('Tab')
     reached = await target.evaluate((el) => el === document.activeElement)
   }
@@ -171,11 +171,12 @@ test('with reduced motion every section is visible without scrolling', async ({ 
   await expect(page.locator('#education')).toHaveCSS('opacity', '1')
 })
 
-test('self-taught skills sit in their group with a tag and no count', async ({ page }) => {
+test('self-taught skills sit in their group as a plain row: icon and name, nothing else', async ({ page }) => {
   await page.setViewportSize(DESKTOP)
   await page.goto('/')
   const row = page.locator('.skill-row', { hasText: 'Linux' })
-  await expect(row).toContainText('self-taught')
+  await expect(row).toHaveText('Linux')
+  await expect(row.locator('.skill-icon svg')).toBeVisible()
   await expect(row.getByRole('button')).toHaveCount(0)
 })
 
@@ -272,4 +273,48 @@ test('with motion allowed, the git log line is hidden until seen, then types its
   await expect(stamp).toHaveClass(/is-in/)
   // Typing finished: nothing is clipped any more (browsers print the end value in different forms).
   await expect(stamp).toHaveCSS('clip-path', /^inset\(0px( 0%)?( 0px)*\)$/, { timeout: 6000 })
+})
+
+
+test('index: pressing a count explains the skill and its link jumps to the work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  await page.getByRole('button', { name: '1: where Docker + Docker Compose was used' }).click()
+  const panel = page.locator('#skill-panel-docker')
+  await expect(panel).toContainText('Used in 1 piece of work')
+  await panel.getByRole('link', { name: 'SignLearn' }).click()
+  await expect(page).toHaveURL(/#project-signlearn$/)
+  await expect(page.locator('#project-signlearn')).toBeInViewport()
+})
+
+test('graph: skills on the left, projects on the right, a panel that stays in view while you scroll the list', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Graph', exact: true }).click()
+
+  const skills = page.locator('.sg-skills')
+  const projects = page.locator('.sg-sources')
+  expect((await skills.boundingBox())!.x).toBeLessThan((await projects.boundingBox())!.x)
+
+  await page.getByRole('button', { name: 'PyTorch' }).click()
+  const detail = page.getByRole('region', { name: 'Details' })
+  await expect(detail).toContainText('PyTorch')
+  await expect(detail).toContainText('Used in 1 piece of work')
+  await expect(detail.getByRole('link', { name: 'AI Lucent' })).toBeVisible()
+
+  // The list is tall; the panel must still be on screen after scrolling to the bottom of it.
+  await page.getByRole('button', { name: 'Steganography' }).scrollIntoViewIfNeeded()
+  await expect(detail).toBeInViewport({ ratio: 0.9 })
+})
+
+test('graph: pressing a project lights its lines and lists the skills it used', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Graph', exact: true }).click()
+  await page.getByRole('button', { name: 'This website' }).click()
+  await expect(page.locator('path[data-source="portfolio-site"][data-active="true"]')).toHaveCount(5)
+  await expect(page.getByRole('region', { name: 'Details' })).toContainText('Uses 5 skills')
 })
