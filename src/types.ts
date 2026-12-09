@@ -95,6 +95,7 @@ export type Ui = {
     lead: string
     graphLead: string
     detail: string
+    close: string
     usedIn: (count: number) => string
     uses: (count: number) => string
     seeWork: string

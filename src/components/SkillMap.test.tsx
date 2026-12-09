@@ -316,3 +316,48 @@ describe('SkillMap: Graph view', () => {
     expect(detail).toHaveTextContent(dataEn.skills.find((s) => s.id === 'pytorch')!.usage!['ai-lucent'])
   })
 })
+
+describe('SkillMap: closing the Graph details', () => {
+  const open = async (d = data) => {
+    render(<SkillMap data={d} />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Graph' }))
+    return { user, detail: screen.getByRole('region', { name: d.ui.skills.detail }) }
+  }
+
+  it('has no close button until something is selected', async () => {
+    const { detail } = await open()
+    expect(within(detail).queryByRole('button', { name: data.ui.skills.close })).toBeNull()
+  })
+
+  it('closes the details of a project: nothing stays selected and the lines go back to normal', async () => {
+    const { user, detail } = await open()
+    await user.click(screen.getByRole('button', { name: 'AI Lucent' }))
+    await user.click(within(detail).getByRole('button', { name: data.ui.skills.close }))
+    expect(screen.getByRole('button', { name: 'AI Lucent' })).toHaveAttribute('aria-pressed', 'false')
+    expect(document.querySelector('path[data-active="true"]')).toBeNull()
+    expect(document.querySelector('.is-dim')).toBeNull()
+    expect(detail).toHaveTextContent(data.ui.skills.graphLead)
+  })
+
+  it('closes the details of a skill, and puts the focus back on the button that was pressed', async () => {
+    const { user, detail } = await open()
+    await user.click(screen.getByRole('button', { name: 'PyTorch' }))
+    await user.click(within(detail).getByRole('button', { name: data.ui.skills.close }))
+    expect(screen.getByRole('button', { name: 'PyTorch' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'PyTorch' })).toHaveFocus()
+  })
+
+  it('closes with the keyboard', async () => {
+    const { user, detail } = await open()
+    await user.click(screen.getByRole('button', { name: 'TableNow' }))
+    within(detail).getByRole('button', { name: data.ui.skills.close }).focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('button', { name: 'TableNow' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('labels the button in Thai and English', () => {
+    expect(data.ui.skills.close).toBe('ปิด')
+    expect(dataEn.ui.skills.close).toBe('Close')
+  })
+})

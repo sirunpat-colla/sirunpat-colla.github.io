@@ -39,6 +39,7 @@ export const dataEn: SiteData = {
       lead: 'Where each skill came from. There are two ways to look.',
       graphLead: 'Press a skill or a project to see how they connect.',
       detail: 'Details',
+      close: 'Close',
       usedIn: (count) => `Used in ${count} ${count === 1 ? 'piece of work' : 'pieces of work'}`,
       uses: (count) => `Uses ${count} ${count === 1 ? 'skill' : 'skills'}`,
       seeWork: 'See the work →',

@@ -662,8 +662,8 @@ mark {
 }
 
 .sg-lines path[data-active='true'] {
-  stroke: var(--accent);
-  stroke-width: 2.5;
+  stroke: rgb(226 67 31 / 0.5);
+  stroke-width: 2;
 }
 
 .sg-detail {
@@ -677,9 +677,44 @@ mark {
   box-shadow: 5px 5px 0 var(--line);
 }
 
-.sg-detail .skill-detail {
-  margin: 0;
+.sd-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
   padding: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.sd-close svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.sd-close:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.sd-close:active {
+  transform: scale(0.92);
+}
+
+.sg-detail .skill-detail {
+  position: relative;
+  margin: 0;
+  padding: 0 2.25rem 0 0;
   border: 0;
   background: none;
 }

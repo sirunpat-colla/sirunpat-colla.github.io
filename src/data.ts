@@ -41,6 +41,7 @@ export const dataTh: SiteData = {
       lead: 'ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ',
       graphLead: 'กดทักษะหรือโปรเจกต์ เพื่อดูว่าโยงถึงกันอย่างไร',
       detail: 'รายละเอียด',
+      close: 'ปิด',
       usedIn: (count) => `ใช้ใน ${count} งาน`,
       uses: (count) => `ใช้ ${count} ทักษะ`,
       seeWork: 'ไปดูงาน →',

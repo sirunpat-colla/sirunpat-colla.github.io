@@ -1,4 +1,4 @@
-﻿import { type CSSProperties, useMemo, useState } from 'react'
+﻿import { type CSSProperties, useMemo, useRef, useState } from 'react'
 import { GROUP_LABEL, GROUP_ORDER } from '../lib/groups'
 import { skillsOf } from '../lib/skillMap'
 import type { SiteData, SkillGroup } from '../types'
@@ -94,10 +94,18 @@ function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
 
 function GraphView({ data }: { data: SiteData }) {
   const [selected, setSelected] = useState<Selection>(null)
+  const graphRef = useRef<HTMLDivElement>(null)
   const layout = useMemo(() => buildLayout(data), [data])
   const skillY = new Map(layout.skills.map((k) => [k.id, k.y]))
   const press = (kind: 'skill' | 'source', id: string) =>
     setSelected(selected?.kind === kind && selected.id === id ? null : { kind, id })
+
+  // Closing hands the focus back to the button that was pressed, so keyboard users keep their place.
+  const close = () => {
+    const pressed = graphRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    setSelected(null)
+    pressed?.focus()
+  }
 
   const skillSelected = selected?.kind === 'skill' ? selected.id : null
   const sourceSelected = selected?.kind === 'source' ? selected.id : null
@@ -123,7 +131,7 @@ function GraphView({ data }: { data: SiteData }) {
           ))}
         </ul>
 
-        <div className="skill-graph" data-testid="skill-graph" style={{ height: layout.height }}>
+        <div ref={graphRef} className="skill-graph" data-testid="skill-graph" style={{ height: layout.height }}>
           <ul className="sg-skills">
             {layout.skills.map((k, i) => (
               <li
@@ -199,9 +207,9 @@ function GraphView({ data }: { data: SiteData }) {
       {/* Stays beside the list while you scroll it, so the answer is never off screen. */}
       <section className="sg-detail" aria-label={data.ui.skills.detail}>
         {chosenSkill ? (
-          <SkillDetail data={data} skill={chosenSkill} level="h3" />
+          <SkillDetail data={data} skill={chosenSkill} level="h3" onClose={close} />
         ) : chosenSource ? (
-          <SourceDetail data={data} source={chosenSource} level="h3" />
+          <SourceDetail data={data} source={chosenSource} level="h3" onClose={close} />
         ) : (
           <p className="sd-empty">{data.ui.skills.graphLead}</p>
         )}
