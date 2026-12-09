@@ -130,11 +130,11 @@ export const dataEn: SiteData = {
       kind: 'project',
       name: 'This website',
       summary:
-        'The site you are reading. The text lives in typed data files in Thai and English, and tests check that both versions state the same facts. The browser tests include accessibility checks, and the page works with a keyboard and with reduced motion. The code was written with an AI agent (Claude Code) under my direction.',
+        'The site you are reading. The text lives in typed data files in Thai and English, and tests check that both versions state the same facts. The browser tests include accessibility checks, and the page works with a keyboard and with reduced motion. The code was written with an AI agent (Claude Code) under my direction. Every push runs the tests and deploys it with GitHub Actions.',
       highlights: ['tests check that both versions state the same facts'],
-      stack: ['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright'],
+      stack: ['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright', 'GitHub Actions'],
       teamNote: 'Solo project',
-      links: [],
+      links: [{ label: 'Code on GitHub', href: 'https://github.com/sirunpat-colla/sirunpat-colla.github.io' }],
     },
   ],
   activities: [
@@ -212,7 +212,13 @@ export const dataEn: SiteData = {
     { id: 'pnpm-monorepo', name: 'pnpm monorepo', group: 'devops', sources: ['signlearn'] },
     { id: 'firebase-hosting', name: 'Firebase Hosting', group: 'devops', sources: ['tendonix'] },
     { id: 'apache-xampp', name: 'Apache (XAMPP)', group: 'devops', sources: ['tablenow'] },
-    { id: 'github-actions', name: 'CI/CD (GitHub Actions)', group: 'devops', sources: ['signlearn'] },
+    {
+      id: 'github-actions',
+      name: 'CI/CD (GitHub Actions)',
+      group: 'devops',
+      sources: ['signlearn', 'portfolio-site'],
+      usage: { 'portfolio-site': 'Every push runs the type check, tests and browser tests, then deploys to GitHub Pages' },
+    },
 
     {
       id: 'password-hashing',

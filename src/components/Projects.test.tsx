@@ -15,15 +15,14 @@ describe('Projects', () => {
       const heading = screen.getByRole('heading', { level: 3, name: p.name })
       const box = heading.closest('article, li') as HTMLElement
       expect(within(box).getByText(p.teamNote, { exact: false })).toBeInTheDocument()
-      // This website has no repository link until its GitHub repo exists.
       for (const link of p.links) {
         expect(within(box).getByRole('link', { name: link.label })).toHaveAttribute('href', link.href)
       }
     }
   })
 
-  it('links the four course and team projects to their repositories', () => {
-    for (const p of data.projects.filter((x) => x.id !== 'portfolio-site')) {
+  it('links every project to its repository', () => {
+    for (const p of data.projects) {
       expect(p.links.length, p.name).toBeGreaterThan(0)
     }
   })

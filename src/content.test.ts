@@ -44,11 +44,13 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     expect(names).toEqual(['Linux', 'Bash', 'Burp Suite'])
   })
 
-  it('lists CI/CD with GitHub Actions as a DevOps skill that came from SignLearn', () => {
+  it('lists CI/CD with GitHub Actions as a DevOps skill from SignLearn and this website, whose workflow has run and passed', () => {
     const s = data.skills.find((x) => x.id === 'github-actions')!
     expect(s.name).toBe('CI/CD (GitHub Actions)')
     expect(s.group).toBe('devops')
-    expect(s.sources).toEqual(['signlearn'])
+    expect(s.sources).toEqual(['signlearn', 'portfolio-site'])
+    expect(s.usage?.['portfolio-site']).toBeDefined()
+    expect(s.usage?.signlearn).toBeUndefined()
   })
 
   it('does not list AWS as a skill', () => {
@@ -123,13 +125,14 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
-  it('lists this website as a solo project that names the AI agent and claims no CI', () => {
+  it('lists this website as a solo project that names the AI agent and links its repository', () => {
     const p = data.projects.find((x) => x.id === 'portfolio-site')!
     expect(p).toBeDefined()
     expect(p.featured).toBeFalsy()
-    expect(p.stack).toEqual(['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright'])
+    expect(p.stack).toEqual(['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright', 'GitHub Actions'])
     expect(p.summary).toContain('Claude Code')
-    expect(p.stack.join(' ')).not.toMatch(/actions|ci\/cd/i)
+    expect(p.summary).toContain('GitHub Actions')
+    expect(p.links.map((l) => l.href)).toEqual(['https://github.com/sirunpat-colla/sirunpat-colla.github.io'])
   })
 
   it('ties the skills used to build the site to this website', () => {

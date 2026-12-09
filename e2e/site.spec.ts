@@ -315,8 +315,8 @@ test('graph: pressing a project lights its lines and lists the skills it used', 
   await page.goto('/')
   await page.getByRole('button', { name: 'Graph', exact: true }).click()
   await page.getByRole('button', { name: 'This website' }).click()
-  await expect(page.locator('path[data-source="portfolio-site"][data-active="true"]')).toHaveCount(5)
-  await expect(page.getByRole('region', { name: 'Details' })).toContainText('Uses 5 skills')
+  await expect(page.locator('path[data-source="portfolio-site"][data-active="true"]')).toHaveCount(6)
+  await expect(page.getByRole('region', { name: 'Details' })).toContainText('Uses 6 skills')
 })
 
 test('graph: the lines and both columns are exactly as tall as the graph, at any width', async ({ page }) => {
