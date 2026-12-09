@@ -68,6 +68,8 @@ export type Ui = {
   waiting: string
   shotAlt: (name: string) => string
   contactLead: string
+  contact: { headline: string; copy: string; copied: string; listLabel: string }
+  footer: string
   certificatesLabel: string
   skills: {
     lead: string
@@ -84,11 +86,18 @@ export type SiteData = {
   lang: Lang
   ui: Ui
   name: string
+  /** Short line under the name, e.g. the fields I am aiming at. */
+  role: string
+  /** Education line. */
   tagline: string
+  /** What the internship search is open to; shown as a pill. */
+  openTo: string
   /** Path of the resume PDF once it exists; the button stays disabled until then. */
   resumeHref?: string
   headline: string
   intro: string
+  /** Phrases inside intro to mark; each must occur exactly once. */
+  highlights: string[]
   contacts: Link[]
   projects: Project[]
   activities: Activity[]

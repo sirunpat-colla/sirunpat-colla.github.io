@@ -142,14 +142,14 @@ test('the page opens in English and the toggle switches to Thai and is remembere
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('whole system')
+  await expect(page.getByText('I like to see the whole system first')).toBeVisible()
 
   await page.getByRole('button', { name: 'ไทย' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'th')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('ผมชอบมองระบบ')
+  await expect(page.getByText('ผมชอบมองระบบให้เห็นทั้งภาพ')).toBeVisible()
 
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('ผมชอบมองระบบ')
+  await expect(page.getByText('ผมชอบมองระบบให้เห็นทั้งภาพ')).toBeVisible()
   const bad = (await new AxeBuilder({ page }).analyze()).violations.filter(
     (v) => v.impact === 'serious' || v.impact === 'critical',
   )
@@ -177,4 +177,28 @@ test('self-taught skills sit in their group with a tag and no count', async ({ p
   const row = page.locator('.skill-row', { hasText: 'Linux' })
   await expect(row).toContainText('self-taught')
   await expect(row.getByRole('button')).toHaveCount(0)
+})
+
+test('contact: rows show readable addresses and the copy button confirms', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  const rows = page.getByRole('list', { name: 'Ways to reach me' })
+  await expect(rows).toContainText('github.com/sirunpat-colla')
+  await expect(rows).toContainText('sirunpatfn@gmail.com')
+
+  await page.getByRole('button', { name: 'Copy email' }).click()
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('sirunpatfn@gmail.com')
+})
+
+test('hero: the name is the h1 and the two key phrases are highlighted', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sirunpat Boonma')
+  await expect(page.locator('.hero-intro mark')).toHaveText([
+    'more than 5,000 automated tests',
+    'Top 50 finalists at the OIC InsurTech Award',
+  ])
 })

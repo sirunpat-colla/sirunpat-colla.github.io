@@ -89,6 +89,27 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
+  it('highlights only phrases that really occur in the intro, each once', () => {
+    expect(data.highlights.length).toBeGreaterThan(0)
+    for (const h of data.highlights) {
+      expect(data.intro.split(h).length - 1, h).toBe(1)
+    }
+  })
+
+  it('states the OIC result as a finalist, and the test count as in SignLearn', () => {
+    expect(data.highlights.join(' ')).toMatch(/5,000/)
+    expect(data.highlights.join(' ')).toMatch(/OIC/)
+    // The event is called an "Award", so only block claims of winning or placing.
+    const winning = { en: /\b(won|win|winner|champions?|first place|ranked)\b/i, th: /ชนะ|แชมป์|อันดับ|ได้รางวัล/ }
+    expect(data.intro).not.toMatch(winning[lang])
+  })
+
+  it('has a role line, an education line and an open-to line', () => {
+    expect(data.role).toContain('DevOps')
+    expect(data.openTo).toContain('DevOps')
+    expect(data.tagline).not.toBe(data.role)
+  })
+
   it('has no learning section any more', () => {
     expect('learning' in data).toBe(false)
   })
@@ -117,6 +138,8 @@ describe('English and Thai carry the same facts', () => {
         links: p.links.map((l) => l.href),
       })),
       contacts: d.contacts.map((c) => c.href),
+      highlights: d.highlights.length,
+      role: d.role,
       resume: d.resumeHref,
       gpax: d.education.gpax,
       certs: d.certificates.length,

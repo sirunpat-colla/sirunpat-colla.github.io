@@ -1,8 +1,25 @@
+import { Fragment } from 'react'
 import type { Lang, SiteData } from '../types'
 import { ExternalLink } from './ExternalLink'
 import { ImageSlot } from './ImageSlot'
+import { OpenTo } from './OpenTo'
 
 type Props = { data: SiteData; onLangChange?: (lang: Lang) => void }
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** The intro with the given phrases wrapped in <mark>; the text itself is unchanged. */
+function Highlighted({ text, phrases }: { text: string; phrases: string[] }) {
+  if (phrases.length === 0) return <>{text}</>
+  const pattern = new RegExp(`(${phrases.map(escapeRegExp).join('|')})`)
+  return (
+    <>
+      {text.split(pattern).map((part, i) =>
+        phrases.includes(part) ? <mark key={i}>{part}</mark> : <Fragment key={i}>{part}</Fragment>,
+      )}
+    </>
+  )
+}
 
 export function Hero({ data, onLangChange }: Props) {
   const { ui } = data
@@ -42,10 +59,14 @@ export function Hero({ data, onLangChange }: Props) {
 
       <div className="hero-grid">
         <div className="hero-text">
-          <p className="hero-name">{data.name}</p>
-          <h1>{data.headline}</h1>
+          <h1>{data.name}</h1>
+          <p className="hero-role">{data.role}</p>
           <p className="hero-tagline">{data.tagline}</p>
-          <p className="hero-intro">{data.intro}</p>
+          <OpenTo text={data.openTo} />
+          <p className="hero-headline">{data.headline}</p>
+          <p className="hero-intro">
+            <Highlighted text={data.intro} phrases={data.highlights} />
+          </p>
           <ul className="hero-links">
             {data.resumeHref ? (
               <li>

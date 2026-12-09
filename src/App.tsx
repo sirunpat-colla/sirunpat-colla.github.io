@@ -43,6 +43,7 @@ export default function App() {
         <Education data={data} />
         <Contact data={data} />
       </main>
+      <footer className="footer">{data.ui.footer}</footer>
     </>
   )
 }

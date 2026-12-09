@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+﻿import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
@@ -21,14 +21,14 @@ describe('App', () => {
       expect(titles[i]).toContain(k)
       expect(titles[i]).toContain(`0${i + 1}`)
     })
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.en.headline)
+    expect(screen.getByText(content.en.headline)).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
   })
 
   it('switches to Thai with the toggle, with the same five sections', async () => {
     render(<App />)
     await userEvent.setup().click(screen.getByRole('button', { name: 'ไทย' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.th.headline)
+    expect(screen.getByText(content.th.headline)).toBeInTheDocument()
     expect(h2s()).toHaveLength(5)
     expect(document.documentElement.lang).toBe('th')
     expect(screen.getByRole('button', { name: 'EN' })).toBeInTheDocument()
@@ -39,7 +39,7 @@ describe('App', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'ไทย' }))
     await user.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.en.headline)
+    expect(screen.getByText(content.en.headline)).toBeInTheDocument()
   })
 
   it('remembers the chosen language on the next visit', async () => {
@@ -47,13 +47,20 @@ describe('App', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'ไทย' }))
     first.unmount()
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.th.headline)
+    expect(screen.getByText(content.th.headline)).toBeInTheDocument()
   })
 
   it('ignores a stored value that is not a known language', () => {
     localStorage.setItem('lang', 'fr')
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.en.headline)
+    expect(screen.getByText(content.en.headline)).toBeInTheDocument()
+  })
+
+  it('ends with a footer in the chosen language', async () => {
+    render(<App />)
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(content.en.ui.footer)
+    await userEvent.setup().click(screen.getByRole('button', { name: 'ไทย' }))
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(content.th.ui.footer)
   })
 
   it('has no learning section', () => {

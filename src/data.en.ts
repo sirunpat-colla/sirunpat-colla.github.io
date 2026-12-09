@@ -23,6 +23,13 @@ export const dataEn: SiteData = {
     waiting: 'Photo coming soon',
     shotAlt: (name) => `Screenshot of ${name}`,
     contactLead: 'Reach me by email or through the links below.',
+    contact: {
+      headline: "Let's talk about an internship",
+      copy: 'Copy email',
+      copied: 'Copied',
+      listLabel: 'Ways to reach me',
+    },
+    footer: 'Built with Vite, React and TypeScript. Tested with Vitest and Playwright.',
     certificatesLabel: 'Certificates',
     skills: {
       lead: 'Where each skill came from. There are two ways to look.',
@@ -32,12 +39,14 @@ export const dataEn: SiteData = {
     },
     switchTo: 'ไทย',
   },
-  name: 'Sirunpat Boonma (Fin)',
-  tagline:
-    'Computer Engineering student (year 3) at Srinakharinwirot University, interested in DevOps and Cyber Security',
+  name: 'Sirunpat Boonma',
+  role: 'DevOps · Cyber Security · Software Engineering',
+  tagline: 'Computer Engineering student (year 3), Srinakharinwirot University',
+  openTo: 'Open to DevOps, Cyber Security and software internships',
   headline: 'I like to see the whole system first, then fix it one piece at a time',
   intro:
-    "I'm Fin (Sirunpat Boonma), a third-year Computer Engineering student at Srinakharinwirot University (SWU). I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I'm also interested in Cyber Security and software engineering, and I'm looking for an internship where I can look after a real system.",
+    "I'm Fin. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security and software engineering, and I'm looking for an internship where I can look after a real system.",
+  highlights: ['more than 5,000 automated tests', 'Top 50 finalists at the OIC InsurTech Award'],
   contacts: [
     { label: 'Email', href: 'mailto:sirunpatfn@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/sirunpat-colla' },

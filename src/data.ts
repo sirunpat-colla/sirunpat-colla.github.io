@@ -25,6 +25,13 @@ export const dataTh: SiteData = {
     waiting: 'รอรูปจริง',
     shotAlt: (name) => `หน้าจอของ ${name}`,
     contactLead: 'ติดต่อผมได้ทางอีเมลหรือช่องทางด้านล่าง',
+    contact: {
+      headline: 'คุยเรื่องฝึกงานกันได้',
+      copy: 'คัดลอกอีเมล',
+      copied: 'คัดลอกแล้ว',
+      listLabel: 'ช่องทางติดต่อ',
+    },
+    footer: 'สร้างด้วย Vite, React และ TypeScript ทดสอบด้วย Vitest และ Playwright',
     certificatesLabel: 'ใบเซอร์',
     skills: {
       lead: 'ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ',
@@ -34,11 +41,14 @@ export const dataTh: SiteData = {
     },
     switchTo: 'EN',
   },
-  name: 'Sirunpat Boonma (Fin)',
-  tagline: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ ปี 3 มศว. สนใจ DevOps และ Cyber Security',
+  name: 'Sirunpat Boonma',
+  role: 'DevOps · Cyber Security · Software Engineering',
+  tagline: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ ปี 3 มหาวิทยาลัยศรีนครินทรวิโรฒ',
+  openTo: 'เปิดรับฝึกงานสาย DevOps, Cyber Security และซอฟต์แวร์',
   headline: 'ผมชอบมองระบบให้เห็นทั้งภาพ แล้วค่อยลงไปแก้ทีละจุด',
   intro:
-    'ผมชื่อฟิน (สิรัญพัชร บุญมา) เรียนวิศวกรรมคอมพิวเตอร์ ปี 3 ที่ มศว. อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ นอกจากนั้นผมสนใจ Cyber Security กับงานซอฟต์แวร์ และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
+    'ผมชื่อฟิน อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ ผมเคยทำ SignLearn ที่มีการทดสอบอัตโนมัติกว่า 5,000 รายการ และในปี 2026 ทีมผมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award นอกจากนั้นผมสนใจ Cyber Security กับงานซอฟต์แวร์ และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
+  highlights: ['การทดสอบอัตโนมัติกว่า 5,000 รายการ', 'เข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award'],
   contacts: [
     { label: 'อีเมล', href: 'mailto:sirunpatfn@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/sirunpat-colla' },

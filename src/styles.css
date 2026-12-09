@@ -98,30 +98,67 @@ ul {
   padding-block: 3rem 4rem;
 }
 
-.hero-name {
-  margin: 0 0 0.75rem;
-  color: var(--muted);
-}
-
 h1 {
   margin: 0;
-  max-width: 14em;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.15;
+  max-width: 7em;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1.02;
   text-wrap: balance;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+}
+
+.hero-role {
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .hero-tagline {
-  margin: 1.5rem 0 0;
+  margin: 0;
+  color: var(--muted);
+}
+
+.open-to {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0.25rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  font-size: 0.875rem;
   font-weight: 700;
+  line-height: 1.5;
+}
+
+.open-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-headline {
+  max-width: 24em;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 .hero-intro {
-  margin: 0.5rem 0 0;
-  max-width: 34em;
+  margin: 0.75rem 0 0;
+  max-width: 36em;
   color: #2b2a26;
+}
+
+mark {
+  padding: 0 0.1em;
+  background: linear-gradient(transparent 58%, #ffd2c2 58%);
+  color: inherit;
+  box-decoration-break: clone;
 }
 
 .hero-links {
@@ -490,28 +527,100 @@ h1 {
 }
 
 /* ---------- contact ---------- */
-.contact-lead {
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+.contact-headline {
   margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contact-lead {
+  margin: 0.75rem 0 0;
   color: var(--muted);
 }
 
-.contact-mail {
-  margin: 0.5rem 0 1rem;
-  font-size: clamp(1.25rem, 4vw, 2rem);
+.copy-btn {
+  display: block;
+  margin-top: 1.25rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.copy-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.copy-btn:active {
+  transform: scale(0.97);
+}
+
+.contact-rows {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-rows li {
+  border-top: 1px solid var(--line);
+}
+
+.contact-rows a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s, padding 0.2s;
+}
+
+.contact-rows a:hover {
+  padding-inline: 0.75rem;
+  background: rgb(226 67 31 / 0.07);
+}
+
+.row-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.row-value {
+  font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 700;
 }
 
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.row-arrow {
+  color: var(--accent-ink);
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.contact-rows a:hover .row-arrow {
+  transform: translateX(6px);
 }
 
 .footer {
-  padding-block: 2rem 3rem;
+  margin-top: 1rem;
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
+  font-size: 0.875rem;
 }
-
 @media (max-width: 760px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -525,8 +634,14 @@ h1 {
 
   .project-featured,
   .project-rows,
-  .activity-list {
+  .activity-list,
+  .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-rows a {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
   }
 }
 
@@ -604,6 +719,22 @@ h1 {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(226 67 31 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(226 67 31 / 0);
+  }
+}
+
+@keyframes mark-in {
+  to {
+    background-size: 100% 100%;
   }
 }
 
@@ -696,6 +827,22 @@ h1 {
   }
   .hero-text > :nth-child(5) {
     animation-delay: 0.32s;
+  }
+  .hero-text > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+  .hero-text > :nth-child(7) {
+    animation-delay: 0.48s;
+  }
+
+  .open-dot {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  mark {
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    animation: mark-in 0.8s 1s ease-out forwards;
   }
   .portrait {
     animation: settle 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
