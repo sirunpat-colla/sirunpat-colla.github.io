@@ -235,6 +235,129 @@ h1 {
   font-size: 1rem;
 }
 
+/* ---------- skill map ---------- */
+.skills-lead {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.skill-graph {
+  display: grid;
+  grid-template-columns: 190px minmax(60px, 1fr) minmax(0, 320px);
+}
+
+.sg-sources,
+.sg-skills {
+  position: relative;
+}
+
+.sg-source {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sg-source:hover {
+  background: #ece9e0;
+}
+
+.sg-source[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.sg-lines {
+  width: 100%;
+  height: 100%;
+}
+
+.sg-lines path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sg-lines path[data-active='true'] {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.sg-skills li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.sg-skills li.is-dim {
+  color: var(--muted);
+}
+
+.sg-skills li.is-active {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.skill-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.self-taught {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.self-taught h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.self-taught p {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--muted);
+}
+
+.self-taught ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-weight: 700;
+}
+
+/* The text list replaces the graph on narrow screens and stays available to
+   screen readers on wide ones. */
+@media (min-width: 761px) {
+  .skill-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .skill-graph {
+    display: none;
+  }
+}
+
 /* ---------- contact ---------- */
 .contact-lead {
   margin: 0;
