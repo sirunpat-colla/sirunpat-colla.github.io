@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
-import { skillsOf } from '../lib/skillMap'
+﻿import { useMemo, useState } from 'react'
+import { GROUP_LABEL, GROUP_ORDER } from '../lib/groups'
+import { skillsOf, sourcesOf } from '../lib/skillMap'
 import type { SiteData } from '../types'
 import { Section } from './Section'
 
-const ROW = 34
-const BUTTON_H = 30
+const ROW = 30
+const BUTTON_H = 28
+
+type Mode = 'index' | 'graph'
 
 type Layout = {
   height: number
@@ -37,21 +40,92 @@ function buildLayout(data: SiteData): Layout {
   return { height: Math.max(skills.length * ROW, prev + ROW), sources: placed, skills }
 }
 
-export function SkillMap({ data }: { data: SiteData }) {
+function SelfTaught({ data }: { data: SiteData }) {
+  const items = data.skills.filter((s) => s.selfTaught)
+  return (
+    <section className="self-taught" aria-label="เรียนรู้เอง">
+      <h3>เรียนรู้เอง</h3>
+      <p>ทักษะที่ผมฝึกนอกโปรเจกต์ จึงไม่มีงานให้กดดู</p>
+      <ul>
+        {items.map((s) => (
+          <li key={s.id}>{s.name}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function IndexView({ data, hidden }: { data: SiteData; hidden: boolean }) {
+  const [open, setOpen] = useState<Set<string>>(new Set())
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(id)) next.add(id)
+      return next
+    })
+
+  const cards = GROUP_ORDER.map((g) => ({
+    group: g,
+    skills: data.skills.filter((s) => s.group === g && !s.selfTaught),
+  })).filter((c) => c.skills.length > 0)
+
+  return (
+    <div className="skill-index" hidden={hidden}>
+      {cards.map((c) => (
+        <section key={c.group} className="skill-card">
+          <header>
+            <h3>{GROUP_LABEL[c.group]}</h3>
+            <span className="skill-card-count" aria-hidden="true">
+              {c.skills.length}
+            </span>
+          </header>
+          <ul>
+            {c.skills.map((s) => {
+              const isOpen = open.has(s.id)
+              const panelId = `skill-panel-${s.id}`
+              return (
+                <li key={s.id}>
+                  <div className="skill-row">
+                    <span className="skill-name">{s.name}</span>
+                    <button
+                      type="button"
+                      className="skill-count"
+                      aria-label={`${s.sources.length} งาน: ดูงานที่ใช้ ${s.name}`}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggle(s.id)}
+                    >
+                      {s.sources.length}
+                    </button>
+                  </div>
+                  {isOpen && (
+                    <ul id={panelId} className="skill-panel">
+                      {sourcesOf(data, s.id).map((src) => (
+                        <li key={src.id}>{src.name}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ))}
+      <SelfTaught data={data} />
+    </div>
+  )
+}
+
+function GraphView({ data }: { data: SiteData }) {
   const [selected, setSelected] = useState<string | null>(null)
   const layout = useMemo(() => buildLayout(data), [data])
-  const selfTaught = data.skills.filter((s) => s.selfTaught)
   const skillY = new Map(layout.skills.map((k) => [k.id, k.y]))
-
   const isLinked = (skillSources: string[]) => selected !== null && skillSources.includes(selected)
 
   return (
-    <Section id="skills" number="02" title="แผนผังทักษะ">
-      <p className="skills-lead">
-        ทักษะแต่ละอย่างมาจากงานไหน กดชื่อโปรเจกต์เพื่อดูเส้นของมัน
-      </p>
-
-      <div className="skill-graph" style={{ height: layout.height }}>
+    <>
+      <p className="skills-lead graph-lead">กดชื่อโปรเจกต์ เพื่อดูว่าเส้นไหนโยงไปที่ทักษะอะไร</p>
+      <div className="skill-graph" data-testid="skill-graph" style={{ height: layout.height }}>
         <div className="sg-sources">
           {layout.sources.map((s) => (
             <button
@@ -103,24 +177,36 @@ export function SkillMap({ data }: { data: SiteData }) {
           ))}
         </ul>
       </div>
+      <SelfTaught data={data} />
+    </>
+  )
+}
 
-      <ul className="skill-list" aria-label="ทักษะแยกตามโปรเจกต์">
-        {layout.sources.map((s) => (
-          <li key={s.id}>
-            <strong>{s.name}</strong>: {skillsOf(data, s.id).map((k) => k.name).join(', ')}
-          </li>
-        ))}
-      </ul>
+export function SkillMap({ data }: { data: SiteData }) {
+  const [mode, setMode] = useState<Mode>('index')
 
-      <section className="self-taught" aria-label="เรียนรู้เอง">
-        <h3>เรียนรู้เอง</h3>
-        <p>ทักษะที่ผมฝึกนอกโปรเจกต์ จึงไม่มีเส้นโยงไปหางานไหน</p>
-        <ul>
-          {selfTaught.map((s) => (
-            <li key={s.id}>{s.name}</li>
+  return (
+    <Section id="skills" number="02" title="แผนผังทักษะ">
+      <div className="skills-head">
+        <p className="skills-lead">ทักษะแต่ละอย่างมาจากงานไหน เปิดดูได้สองแบบ</p>
+        <div className="skill-toggle">
+          {(['index', 'graph'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+            >
+              {m === 'index' ? 'Index' : 'Graph'}
+            </button>
           ))}
-        </ul>
-      </section>
+        </div>
+      </div>
+
+      {/* Index stays in the page (hidden) while Graph is shown so phones, where
+          the graph is too wide, can always fall back to it. */}
+      <IndexView data={data} hidden={mode === 'graph'} />
+      {mode === 'graph' && <GraphView data={data} />}
     </Section>
   )
 }

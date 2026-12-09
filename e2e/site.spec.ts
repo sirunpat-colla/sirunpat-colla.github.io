@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright'
+﻿import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const DESKTOP = { width: 1280, height: 900 }
@@ -36,7 +36,7 @@ test('phone: long unbroken text (a long URL or identifier) does not push the pag
     // characters, the case that actually overflows.
     const long = 'ทดสอบ' + 'x'.repeat(220)
     document
-      .querySelectorAll('.hero-intro, .project-featured p, .project-row p, .activity p, .learning-list li, .cert-list li, .skill-list li')
+      .querySelectorAll('.hero-intro, .project-featured p, .project-row p, .activity p, .learning-list li, .cert-list li, .skill-name')
       .forEach((el) => {
         el.textContent = long
       })
@@ -57,9 +57,32 @@ test('every request stays on the same origin', async ({ page }) => {
   expect(foreign).toEqual([])
 })
 
-test('desktop: the skill map works with the keyboard only', async ({ page }) => {
+test('desktop: the Index opens a skill with the keyboard only', async ({ page }) => {
   await page.setViewportSize(DESKTOP)
   await page.goto('/')
+  const target = page.getByRole('button', { name: '1 งาน: ดูงานที่ใช้ Docker + Docker Compose' })
+  let reached = false
+  for (let i = 0; i < 120 && !reached; i++) {
+    await page.keyboard.press('Tab')
+    reached = await target.evaluate((el) => el === document.activeElement)
+  }
+  expect(reached, 'Tab should reach the Docker count button').toBe(true)
+  await page.keyboard.press('Enter')
+  await expect(target).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#skill-panel-docker')).toContainText('SignLearn')
+})
+
+test('phone: Index is shown and the Graph switch is hidden', async ({ page }) => {
+  await page.setViewportSize(PHONE)
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Graph', exact: true })).toBeHidden()
+  await expect(page.getByRole('heading', { level: 3, name: 'DevOps' })).toBeVisible()
+})
+
+test('desktop: the Graph view works with the keyboard only', async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Graph', exact: true }).click()
   const target = page.getByRole('button', { name: 'SignLearn' })
   let reached = false
   for (let i = 0; i < 80 && !reached; i++) {
