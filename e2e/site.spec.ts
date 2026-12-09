@@ -318,3 +318,19 @@ test('graph: pressing a project lights its lines and lists the skills it used', 
   await expect(page.locator('path[data-source="portfolio-site"][data-active="true"]')).toHaveCount(5)
   await expect(page.getByRole('region', { name: 'Details' })).toContainText('Uses 5 skills')
 })
+
+test('graph: the lines and both columns are exactly as tall as the graph, at any width', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const width of [1280, 1100, 900]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Graph', exact: true }).click()
+    const heights = await page.evaluate(() => {
+      const h = (s: string) => document.querySelector(s)!.getBoundingClientRect().height
+      return { graph: h('.skill-graph'), lines: h('.sg-lines'), skills: h('.sg-skills'), sources: h('.sg-sources') }
+    })
+    expect(heights.lines, `lines at ${width}`).toBeCloseTo(heights.graph, 0)
+    expect(heights.skills, `skills at ${width}`).toBeCloseTo(heights.graph, 0)
+    expect(heights.sources, `sources at ${width}`).toBeCloseTo(heights.graph, 0)
+  }
+})
