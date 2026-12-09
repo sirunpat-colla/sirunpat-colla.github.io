@@ -13,16 +13,16 @@ export type CvOptions = {
   fontCss?: string
 }
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-const shown = (href: string) => href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+export const shown = (href: string) => href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
-const link = (href: string, label = shown(href)) => `<a href="${esc(href)}">${esc(label)}</a>`
+export const link = (href: string, label = shown(href)) => `<a href="${esc(href)}">${esc(label)}</a>`
 
 const STROKE = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
 const svg = (body: string) => `<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" ${STROKE}>${body}</svg>`
-const ICON = {
+export const ICON = {
   mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
   phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>'),
   pin: svg('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
@@ -86,7 +86,7 @@ function head(data: SiteData, subtitle: string, o: CvOptions): string {
 </header>`
 }
 
-const projectLink = (l: { label: string; href: string }) =>
+export const projectLink = (l: { label: string; href: string }) =>
   link(l.href, l.href.includes('github.com') ? 'GitHub' : l.label)
 
 function projects(data: SiteData, lang: Lang, role: Role): string {

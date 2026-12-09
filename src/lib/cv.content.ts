@@ -29,7 +29,9 @@ export type RoleCv = {
 }
 
 export type CvText = {
-  titles: { profile: string; education: string; projects: string; skills: string; activities: string; certificates: string }
+  titles: { profile: string; education: string; projects: string; skills: string; activities: string; certificates: string; contact: string }
+  /** Profile of the one neutral resume (the role CVs use their own). */
+  resumeProfile: string
   /** Default bullets for each project. */
   bullets: Record<string, string[]>
   /** One line per activity, in place of the site's longer summary. */
@@ -89,7 +91,10 @@ export const CV_TEXT: Record<Lang, CvText> = {
       skills: 'Skills',
       activities: 'Competitions and camps',
       certificates: 'Certificates',
+      contact: 'Contact',
     },
+    resumeProfile:
+      'Year-3 Computer Engineering student looking for an internship in DevOps, with Cyber Security as a second direction. I like to see the whole system first and fix a problem at its root. I worked in a team on SignLearn (Docker Compose, PostgreSQL, more than 5,000 automated tests), and my team reached the Top 50 finalists at the OIC InsurTech Award 2026.',
     bullets: {
       signlearn: [
         'Video platform for deaf and hard-of-hearing viewers: several AI models transcribe speech, write Thai captions and match sign gestures, and a person approves the result.',
@@ -174,7 +179,10 @@ export const CV_TEXT: Record<Lang, CvText> = {
       skills: 'ทักษะ',
       activities: 'การแข่งขันและค่าย',
       certificates: 'ใบรับรอง',
+      contact: 'ติดต่อ',
     },
+    resumeProfile:
+      'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้าน DevOps และ Cyber Security ชอบมองระบบทั้งหมดก่อนแล้วแก้ปัญหาที่ต้นเหตุ เคยทำงานเป็นทีมใน SignLearn (Docker Compose, PostgreSQL, การทดสอบอัตโนมัติกว่า 5,000 รายการ) และทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026',
     bullets: {
       signlearn: [
         'แพลตฟอร์มวิดีโอสำหรับคนหูหนวกและหูตึง AI หลายตัวช่วยกันถอดเสียง เขียนคำบรรยายภาษาไทย และจับคู่ท่ามือ แล้วให้คนเป็นผู้อนุมัติ',
