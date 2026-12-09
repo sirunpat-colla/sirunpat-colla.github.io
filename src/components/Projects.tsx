@@ -33,6 +33,13 @@ export function Projects({ data }: { data: SiteData }) {
     <Section id="projects" number="01" title={data.ui.sections.projects}>
       {featured.map((p) => (
         <article key={p.id} id={`project-${p.id}`} className="project-featured">
+          {/* First in the source so the text can flow around it. */}
+          <ImageSlot
+            src={p.image}
+            alt={data.ui.shotAlt(p.name)}
+            waiting={data.ui.waiting}
+            className="project-shot"
+          />
           <div className="project-featured-text">
             <h3>{p.name}</h3>
             <p>
@@ -41,12 +48,6 @@ export function Projects({ data }: { data: SiteData }) {
             <Meta project={p} />
             <Links project={p} />
           </div>
-          <ImageSlot
-            src={p.image}
-            alt={data.ui.shotAlt(p.name)}
-            waiting={data.ui.waiting}
-            className="project-shot"
-          />
         </article>
       ))}
 
