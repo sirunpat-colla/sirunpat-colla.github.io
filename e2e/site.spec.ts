@@ -135,6 +135,14 @@ test('the portrait photo loads and shows in the hero', async ({ page }) => {
   expect(natural).toBeGreaterThan(0)
 })
 
+test('the portrait has softly rounded corners, not hard ones', async ({ page }) => {
+  await page.goto('/')
+  const radius = await page
+    .getByRole('img', { name: 'Photo of Fin' })
+    .evaluate((i) => parseFloat(getComputedStyle(i).borderTopLeftRadius))
+  expect(radius).toBeGreaterThanOrEqual(16)
+})
+
 test('no console errors on load (missing photos aside)', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (m) => {

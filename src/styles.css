@@ -184,6 +184,9 @@ mark {
   object-fit: cover;
   margin-top: 0.5rem;
   transform: rotate(1.5deg);
+  /* Soft corners and a soft shadow so the photo sits in the page instead of cutting into it. */
+  border-radius: 22px;
+  box-shadow: 0 14px 34px -12px rgb(40 30 20 / 0.28);
 }
 
 .image-slot {
