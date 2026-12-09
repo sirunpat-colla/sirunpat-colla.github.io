@@ -85,6 +85,15 @@ describe('SkillMap', () => {
     expect(labels.sort()).toEqual([...expected].sort())
   })
 
+  it('uses the short name on map buttons so long titles do not overflow', () => {
+    render(<SkillMap data={data} />)
+    expect(screen.getByRole('button', { name: 'OIC InsurTech' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Storm Tiger CTF' })).toBeInTheDocument()
+    for (const b of screen.getAllByRole('button')) {
+      expect((b.textContent ?? '').length).toBeLessThanOrEqual(22)
+    }
+  })
+
   it('hides the decorative lines from assistive technology', () => {
     const { container } = render(<SkillMap data={data} />)
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')

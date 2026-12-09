@@ -106,8 +106,9 @@ ul {
 h1 {
   margin: 0;
   max-width: 14em;
-  font-size: clamp(2.1rem, 6vw, 4.25rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -263,6 +264,9 @@ h1 {
   font-weight: 700;
   line-height: 1;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 

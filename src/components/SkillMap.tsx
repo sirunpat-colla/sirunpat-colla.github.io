@@ -8,7 +8,7 @@ const BUTTON_H = 30
 
 type Layout = {
   height: number
-  sources: { id: string; name: string; y: number }[]
+  sources: { id: string; name: string; label: string; y: number }[]
   skills: { id: string; name: string; y: number; sources: string[] }[]
 }
 
@@ -31,7 +31,7 @@ function buildLayout(data: SiteData): Layout {
     const wanted = mine.reduce((sum, k) => sum + k.y, 0) / mine.length
     const y = Math.max(wanted, prev + ROW)
     prev = y
-    return { id: s.id, name: s.name, y }
+    return { id: s.id, name: s.name, label: s.shortName ?? s.name, y }
   })
 
   return { height: Math.max(skills.length * ROW, prev + ROW), sources: placed, skills }
@@ -62,7 +62,7 @@ export function SkillMap({ data }: { data: SiteData }) {
               style={{ top: s.y - BUTTON_H / 2, height: BUTTON_H }}
               onClick={() => setSelected(selected === s.id ? null : s.id)}
             >
-              {s.name}
+              {s.label}
             </button>
           ))}
         </div>

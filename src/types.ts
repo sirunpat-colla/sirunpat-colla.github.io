@@ -1,6 +1,12 @@
 export type Link = { label: string; href: string }
 
-export type Source = { id: string; name: string; kind: 'project' | 'activity' }
+export type Source = {
+  id: string
+  name: string
+  /** Shorter label for the skill-map buttons when the full name is long. */
+  shortName?: string
+  kind: 'project' | 'activity'
+}
 
 export type Project = Source & {
   kind: 'project'

@@ -77,6 +77,7 @@ export const data: SiteData = {
       id: 'oic-insurtech',
       kind: 'activity',
       name: 'OIC InsurTech Award 2026',
+      shortName: 'OIC InsurTech',
       result: 'Top 50 Finalist (ส.ค. 2026)',
       summary:
         'ทีม TOK ROB LAK ทำ CareFall AI ระบบที่ใช้ Computer Vision ดูท่าทางผู้สูงอายุผ่านกล้อง ประเมินความเสี่ยงการล้มและแจ้งเตือน เพื่อให้บริษัทประกันป้องกันก่อนเกิดเหตุแทนการจ่ายเคลมทีหลัง',
@@ -86,6 +87,7 @@ export const data: SiteData = {
       id: 'ctf-bootcamp',
       kind: 'activity',
       name: 'Storm Tiger 2026 & SECplayground CTF Bootcamp',
+      shortName: 'Storm Tiger CTF',
       summary:
         'เข้าอบรมและแข่ง CTF ทั้งฝั่งโจมตีและฝั่งป้องกัน วิเคราะห์ Windows Registry หาร่องรอยมัลแวร์ ดูทราฟฟิก ICMP ด้วย Wireshark ทดสอบ SQL injection และหาโฟลเดอร์ .git ที่เปิดทิ้งไว้ด้วย ffuf',
       links: [],
