@@ -117,10 +117,11 @@ test('reduced motion: no transition or animation and no smooth scrolling', async
   expect(moving.scroll).toBe('auto')
 })
 
-test('missing photos show the waiting box instead of a broken image', async ({ page }) => {
+test('every photo loads: no broken image and no waiting box is left', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.getByText('Photo coming soon').first()).toBeVisible()
+  await expect(page.getByText('Photo coming soon')).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'Screenshot of SignLearn' })).toBeVisible()
   const broken = await page.evaluate(
     () => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
   )
