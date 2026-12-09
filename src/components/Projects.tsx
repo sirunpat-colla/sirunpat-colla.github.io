@@ -1,0 +1,56 @@
+import type { Project, SiteData } from '../types'
+import { ExternalLink } from './ExternalLink'
+import { ImageSlot } from './ImageSlot'
+import { Section } from './Section'
+
+function Meta({ project }: { project: Project }) {
+  return (
+    <p className="project-meta">
+      {project.teamNote} · {project.stack.join(', ')}
+    </p>
+  )
+}
+
+function Links({ project }: { project: Project }) {
+  return (
+    <p className="project-links">
+      {project.links.map((l) => (
+        <ExternalLink key={l.href} href={l.href}>
+          {l.label}
+        </ExternalLink>
+      ))}
+    </p>
+  )
+}
+
+export function Projects({ data }: { data: SiteData }) {
+  const featured = data.projects.filter((p) => p.featured)
+  const rest = data.projects.filter((p) => !p.featured)
+
+  return (
+    <Section id="projects" number="01" title="งานที่ผมภูมิใจ">
+      {featured.map((p) => (
+        <article key={p.id} className="project-featured">
+          <div className="project-featured-text">
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <Meta project={p} />
+            <Links project={p} />
+          </div>
+          <ImageSlot src={p.image} alt={`หน้าจอของ ${p.name}`} className="project-shot" />
+        </article>
+      ))}
+
+      <ul className="project-rows">
+        {rest.map((p) => (
+          <li key={p.id} className="project-row">
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <Meta project={p} />
+            <Links project={p} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}

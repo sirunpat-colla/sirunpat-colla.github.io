@@ -180,6 +180,61 @@ h1 {
   min-width: 2ch;
 }
 
+/* ---------- projects ---------- */
+.project-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.project-featured h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+.project-featured p {
+  margin: 0 0 0.75rem;
+}
+
+.project-shot {
+  width: 100%;
+  min-height: 200px;
+}
+
+.project-meta {
+  color: var(--muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.project-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.project-row {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.75rem;
+}
+
+.project-row h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.project-row p {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
 /* ---------- contact ---------- */
 .contact-lead {
   margin: 0;
@@ -212,6 +267,11 @@ h1 {
   .portrait,
   .image-slot.portrait {
     max-width: 240px;
+  }
+
+  .project-featured,
+  .project-rows {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
