@@ -182,11 +182,11 @@ describe('CV options', () => {
   })
 
   it('adds the phone number as a tel link and the place as plain text, when given', () => {
-    const doc = render({ phone: '081-234-5678', location: 'Nakhon Si Thammarat, Thailand' })
+    const doc = render({ phone: '081-234-5678', location: 'Somewhere, Thailand' })
     const a = doc.querySelector('a[href^="tel:"]')!
     expect(a.getAttribute('href')).toBe('tel:0812345678')
     expect(a.textContent).toBe('081-234-5678')
-    expect(doc.querySelector('.contact')!.textContent).toContain('Nakhon Si Thammarat, Thailand')
+    expect(doc.querySelector('.contact')!.textContent).toContain('Somewhere, Thailand')
   })
 
   it('puts the contacts in a column inside the header', () => {
