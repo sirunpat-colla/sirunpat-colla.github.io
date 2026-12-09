@@ -25,3 +25,6 @@ dist-ssr
 
 test-results
 playwright-report
+
+# Personal contact details for the CV (phone, address): never published
+scripts/cv.private.json

@@ -1,19 +1,82 @@
 import type { Lang } from '../types.ts'
 
 /**
- * Wording that only the CV needs: short bullets instead of the site's paragraphs.
- * Every fact here already appears on the site; cv.test.ts checks the numbers and
- * names against the site data so the two cannot drift apart.
+ * Wording that only the CV needs: short bullets instead of the site's paragraphs,
+ * and one version per career direction. Every fact here already appears on the
+ * site; cv.test.ts checks the numbers and names against the site data.
  */
+export type Role = 'devops' | 'cyber' | 'se'
+export const ROLES: Role[] = ['devops', 'cyber', 'se']
+/** Folder names under resume/. */
+export const ROLE_FOLDER: Record<Role, string> = {
+  devops: 'DevOps',
+  cyber: 'Cybersecurity',
+  se: 'Software-Engineer',
+}
+
+export type SkillRow = { label: string; ids: string[] }
+
+export type RoleCv = {
+  subtitle: string
+  profile: string
+  /** Project ids, in the order they are shown. Projects left out are not on this CV. */
+  projects: string[]
+  /** Replaces the default bullets of a project for this role. */
+  bullets: Record<string, string[]>
+  /** Competitions can come before projects when they are the stronger evidence. */
+  activitiesFirst: boolean
+  skills: SkillRow[]
+}
+
 export type CvText = {
   titles: { profile: string; education: string; projects: string; skills: string; activities: string; certificates: string }
-  profile: string
+  /** Default bullets for each project. */
   bullets: Record<string, string[]>
   /** One line per activity, in place of the site's longer summary. */
   activityLines: Record<string, string>
-  /** Shown beside a project name when it has a public repository. */
-  code: string
+  roles: Record<Role, RoleCv>
 }
+
+const SECURITY_ALL = [
+  'password-hashing',
+  'sqli-prevention',
+  'xss-escaping',
+  'upload-validation',
+  'rate-limit',
+  'wireshark',
+  'cyberchef',
+  'ffuf',
+  'exiftool',
+  'hex-editor',
+  'registry-forensics',
+  'steganography',
+  'burp-suite',
+]
+
+const skillRows = {
+  devops: [
+    { label: 'DevOps', ids: ['docker', 'github-actions', 'pnpm-monorepo', 'apache-xampp', 'firebase-hosting', 'linux', 'bash'] },
+    { label: 'Security', ids: ['password-hashing', 'sqli-prevention', 'rate-limit', 'wireshark', 'burp-suite'] },
+    { label: 'Backend', ids: ['express', 'postgresql', 'mysql', 'fastapi'] },
+    { label: 'Languages', ids: ['python', 'typescript', 'javascript', 'php', 'sql'] },
+    { label: 'Testing', ids: ['vitest', 'playwright', 'eslint'] },
+  ],
+  cyber: [
+    { label: 'Security', ids: SECURITY_ALL },
+    { label: 'DevOps', ids: ['linux', 'bash', 'docker'] },
+    { label: 'Languages', ids: ['python', 'php', 'sql', 'javascript'] },
+    { label: 'Web', ids: ['express', 'postgresql', 'mysql', 'html', 'css'] },
+  ],
+  se: [
+    { label: 'Languages', ids: ['python', 'typescript', 'javascript', 'php', 'sql'] },
+    { label: 'Frontend', ids: ['html', 'css', 'react', 'nextjs', 'tailwind', 'threejs', 'vite'] },
+    { label: 'Backend', ids: ['express', 'fastapi', 'postgresql', 'mysql', 'firebase'] },
+    { label: 'Testing', ids: ['vitest', 'playwright', 'eslint'] },
+    { label: 'DevOps', ids: ['docker', 'github-actions', 'pnpm-monorepo'] },
+    { label: 'AI / ML', ids: ['pytorch', 'tensorflowjs', 'pose-estimation'] },
+    { label: 'Security', ids: ['password-hashing', 'sqli-prevention', 'xss-escaping'] },
+  ],
+} satisfies Record<Role, SkillRow[]>
 
 export const CV_TEXT: Record<Lang, CvText> = {
   en: {
@@ -25,8 +88,6 @@ export const CV_TEXT: Record<Lang, CvText> = {
       activities: 'Competitions and camps',
       certificates: 'Certificates',
     },
-    profile:
-      'Year-3 Computer Engineering student looking for a DevOps internship, with Cyber Security as a second interest. I like to see the whole system first and fix a problem at its root. I worked in a team on SignLearn, a platform with more than 5,000 automated tests, and my team reached the Top 50 finalists at the OIC InsurTech Award 2026.',
     bullets: {
       signlearn: [
         'Video platform for deaf and hard-of-hearing viewers: several AI models transcribe speech, write Thai captions and match sign gestures, and a person approves the result.',
@@ -46,11 +107,61 @@ export const CV_TEXT: Record<Lang, CvText> = {
       ],
     },
     activityLines: {
-      'oic-insurtech': 'Top 50 Finalist (Aug 2026). Team TOK ROB LAK built CareFall AI, which estimates the risk of a fall from a camera.',
+      'oic-insurtech': 'Team TOK ROB LAK built CareFall AI, which estimates the risk of a fall from a camera.',
       'ctf-bootcamp': 'Attack and defense practice: Windows Registry forensics, ICMP traffic in Wireshark, SQL injection, an exposed .git folder found with ffuf.',
       'cyber-camp': 'Digital forensics and steganography: PNG structure in a hex editor, a file hidden at the end of an image, metadata with ExifTool and CyberChef.',
     },
-    code: 'Code',
+    roles: {
+      devops: {
+        subtitle: 'Computer Engineering Student · DevOps',
+        profile:
+          'Year-3 Computer Engineering student looking for a DevOps internship. I like to see the whole system first and fix a problem at its root. I worked in a team on SignLearn (Docker Compose, PostgreSQL, more than 5,000 automated tests), and my team reached the Top 50 finalists at the OIC InsurTech Award 2026. Cyber Security is my second interest.',
+        projects: ['signlearn', 'portfolio-site', 'tablenow', 'ai-lucent', 'tendonix'],
+        bullets: {
+          'portfolio-site': [
+            'Type check, unit, browser and accessibility tests run, and the site deploys to GitHub Pages, with GitHub Actions on every push.',
+          ],
+        },
+        activitiesFirst: false,
+        skills: skillRows.devops,
+      },
+      cyber: {
+        subtitle: 'Computer Engineering Student · Cybersecurity',
+        profile:
+          'Year-3 Computer Engineering student looking for a Cyber Security internship. I practise attack and defense in a CTF bootcamp and a Cyber Security Camp (forensics, steganography, network traffic, web testing), and I build security into my own projects. My team reached the Top 50 finalists at the OIC InsurTech Award 2026.',
+        projects: ['tablenow', 'signlearn'],
+        bullets: {
+          tablenow: [
+            'Table booking with double-booking prevention. Security: prepared statements against SQL injection, password hashing, XSS prevention and upload validation by file content.',
+          ],
+          signlearn: [
+            'Video platform for deaf and hard-of-hearing viewers, with several AI models and a person approving the result. Developed with an AI coding agent (Claude Code).',
+            'Security: argon2id password hashing, upload validation by file content, rate limit, Helmet and session cookies.',
+            'Not deployed to a real server yet and no penetration test.',
+          ],
+        },
+        activitiesFirst: true,
+        skills: skillRows.cyber,
+      },
+      se: {
+        subtitle: 'Computer Engineering Student · Software Engineering',
+        profile:
+          'Year-3 Computer Engineering student looking for a software engineering internship. I build full-stack web apps in a team (SignLearn: Next.js, Express and PostgreSQL, with more than 5,000 automated tests) and care about testing and accessibility. My team reached the Top 50 finalists at the OIC InsurTech Award 2026.',
+        projects: ['signlearn', 'tablenow', 'tendonix', 'ai-lucent', 'portfolio-site'],
+        bullets: {
+          signlearn: [
+            'Video platform for deaf and hard-of-hearing viewers: several AI models transcribe speech, write Thai captions and match sign gestures, and a person approves the result.',
+            'Full-stack TypeScript monorepo (Next.js, Express, Prisma, PostgreSQL) covered by more than 5,000 automated tests.',
+            'Developed with an AI coding agent (Claude Code) under human approval. Not deployed to a real server yet and no penetration test.',
+          ],
+          tablenow: [
+            'Table booking from the restaurant’s real floor plan: owners draw the plan and manage bookings, and the system prevents double bookings.',
+          ],
+        },
+        activitiesFirst: false,
+        skills: skillRows.se,
+      },
+    },
   },
   th: {
     titles: {
@@ -61,8 +172,6 @@ export const CV_TEXT: Record<Lang, CvText> = {
       activities: 'การแข่งขันและค่าย',
       certificates: 'ใบรับรอง',
     },
-    profile:
-      'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้าน DevOps และสนใจ Cyber Security เป็นอันดับรอง ชอบมองระบบทั้งหมดก่อนแล้วแก้ปัญหาที่ต้นเหตุ เคยทำงานเป็นทีมใน SignLearn ซึ่งมีการทดสอบอัตโนมัติกว่า 5,000 รายการ และทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026',
     bullets: {
       signlearn: [
         'แพลตฟอร์มวิดีโอสำหรับคนหูหนวกและหูตึง AI หลายตัวช่วยกันถอดเสียง เขียนคำบรรยายภาษาไทย และจับคู่ท่ามือ แล้วให้คนเป็นผู้อนุมัติ',
@@ -82,10 +191,60 @@ export const CV_TEXT: Record<Lang, CvText> = {
       ],
     },
     activityLines: {
-      'oic-insurtech': 'เข้ารอบ 50 ทีมสุดท้าย (ส.ค. 2026) ทีม TOK ROB LAK สร้าง CareFall AI ประเมินความเสี่ยงการล้มจากกล้อง',
+      'oic-insurtech': 'ทีม TOK ROB LAK สร้าง CareFall AI ประเมินความเสี่ยงการล้มจากกล้อง',
       'ctf-bootcamp': 'ฝึกทั้งฝั่งโจมตีและป้องกัน: วิเคราะห์ Windows Registry, ดูทราฟฟิก ICMP ด้วย Wireshark, ทดสอบ SQL injection, หาโฟลเดอร์ .git ที่เปิดทิ้งไว้ด้วย ffuf',
       'cyber-camp': 'digital forensics และ steganography: อ่านโครงสร้าง PNG ใน hex editor, ดึงไฟล์ที่ซ่อนท้ายภาพ, ตรวจ metadata ด้วย ExifTool และ CyberChef',
     },
-    code: 'โค้ด',
+    roles: {
+      devops: {
+        subtitle: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ · DevOps',
+        profile:
+          'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้าน DevOps ชอบมองระบบทั้งหมดก่อนแล้วแก้ปัญหาที่ต้นเหตุ เคยทำงานเป็นทีมใน SignLearn (Docker Compose, PostgreSQL, การทดสอบอัตโนมัติกว่า 5,000 รายการ) และทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026 สนใจ Cyber Security เป็นอันดับรอง',
+        projects: ['signlearn', 'portfolio-site', 'tablenow', 'ai-lucent', 'tendonix'],
+        bullets: {
+          'portfolio-site': [
+            'ทุกครั้งที่ push จะรัน type check เทสต์หน่วย เทสต์บนเบราว์เซอร์และ accessibility แล้ว deploy ขึ้น GitHub Pages ด้วย GitHub Actions',
+          ],
+        },
+        activitiesFirst: false,
+        skills: skillRows.devops,
+      },
+      cyber: {
+        subtitle: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ · Cybersecurity',
+        profile:
+          'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้าน Cyber Security ฝึกทั้งฝั่งโจมตีและป้องกันในค่าย CTF และ Cyber Security Camp (forensics, steganography, ทราฟฟิกเครือข่าย, ทดสอบเว็บ) และใส่ความปลอดภัยเข้าไปในโปรเจกต์ของตัวเอง ทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026',
+        projects: ['tablenow', 'signlearn'],
+        bullets: {
+          tablenow: [
+            'ระบบจองโต๊ะที่ป้องกันการจองซ้ำ ด้านความปลอดภัย: prepared statement กัน SQL injection, แฮชรหัสผ่าน, ป้องกัน XSS และตรวจไฟล์อัปโหลดจากเนื้อไฟล์',
+          ],
+          signlearn: [
+            'แพลตฟอร์มวิดีโอสำหรับคนหูหนวกและหูตึง ใช้ AI หลายตัวและให้คนอนุมัติผลงาน พัฒนาด้วย AI agent สำหรับเขียนโค้ด (Claude Code)',
+            'ความปลอดภัย: แฮชรหัสผ่านด้วย argon2id, ตรวจไฟล์อัปโหลดจากเนื้อไฟล์, rate limit, Helmet และ session cookie',
+            'ยังไม่ได้ติดตั้งบนเซิร์ฟเวอร์จริงและยังไม่ได้ทำ penetration test',
+          ],
+        },
+        activitiesFirst: true,
+        skills: skillRows.cyber,
+      },
+      se: {
+        subtitle: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ · Software Engineering',
+        profile:
+          'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้านวิศวกรรมซอฟต์แวร์ ทำเว็บแอปแบบ full-stack เป็นทีม (SignLearn: Next.js, Express และ PostgreSQL มีการทดสอบอัตโนมัติกว่า 5,000 รายการ) ใส่ใจเรื่องการทดสอบและ accessibility ทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026',
+        projects: ['signlearn', 'tablenow', 'tendonix', 'ai-lucent', 'portfolio-site'],
+        bullets: {
+          signlearn: [
+            'แพลตฟอร์มวิดีโอสำหรับคนหูหนวกและหูตึง AI หลายตัวช่วยกันถอดเสียง เขียนคำบรรยายภาษาไทย และจับคู่ท่ามือ แล้วให้คนเป็นผู้อนุมัติ',
+            'monorepo แบบ full-stack TypeScript (Next.js, Express, Prisma, PostgreSQL) มีการทดสอบอัตโนมัติกว่า 5,000 รายการ',
+            'พัฒนาด้วย AI agent สำหรับเขียนโค้ด (Claude Code) ภายใต้การอนุมัติของคน ยังไม่ได้ติดตั้งบนเซิร์ฟเวอร์จริงและยังไม่ได้ทำ penetration test',
+          ],
+          tablenow: [
+            'ระบบจองโต๊ะจากผังร้านจริง เจ้าของร้านวาดผังและจัดการการจองเอง และระบบป้องกันการจองซ้ำ',
+          ],
+        },
+        activitiesFirst: false,
+        skills: skillRows.se,
+      },
+    },
   },
 }
