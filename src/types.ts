@@ -39,6 +39,10 @@ export type Skill = {
 export type Certificate = { name: string; issuer: string; date: string }
 
 export type SiteData = {
+  name: string
+  tagline: string
+  /** Path of the resume PDF once it exists; the button stays disabled until then. */
+  resumeHref?: string
   headline: string
   intro: string
   contacts: Link[]
