@@ -239,7 +239,9 @@ mark {
 /* ---------- projects ---------- */
 .project-featured {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  /* The picture keeps its own size (never stretched, never cropped) and takes up to
+     58% of the row; the text gives up the room it needs. */
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 58%);
   gap: 2rem;
   align-items: start;
   margin-bottom: 2.5rem;
@@ -256,8 +258,17 @@ mark {
 }
 
 .project-shot {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  justify-self: end;
   min-height: 200px;
+  /* Same soft corners and shadow as the portrait. */
+  border-radius: 22px;
+  box-shadow: 0 14px 34px -12px rgb(40 30 20 / 0.28);
+}
+
+.project-shot.image-slot {
+  width: 100%;
 }
 
 .project-meta {
@@ -986,6 +997,10 @@ mark {
   .portrait,
   .image-slot.portrait {
     max-width: 240px;
+  }
+
+  .project-shot {
+    justify-self: start;
   }
 
   .project-featured,

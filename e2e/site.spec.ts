@@ -144,6 +144,31 @@ test('the portrait has softly rounded corners, not hard ones', async ({ page }) 
   expect(radius).toBeGreaterThanOrEqual(16)
 })
 
+test('the SignLearn screenshot has soft corners like the portrait, keeps its own proportions and never covers the text', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const shot = page.getByRole('img', { name: 'Screenshot of SignLearn' })
+  await shot.scrollIntoViewIfNeeded()
+  const m = await shot.evaluate((i: HTMLImageElement) => {
+    const r = i.getBoundingClientRect()
+    const text = i.closest('article')!.querySelector('.project-featured-text')!.getBoundingClientRect()
+    return {
+      radius: parseFloat(getComputedStyle(i).borderTopLeftRadius),
+      drawn: r.width / r.height,
+      natural: i.naturalWidth / i.naturalHeight,
+      width: r.width,
+      naturalWidth: i.naturalWidth,
+      clear: r.left >= text.right - 0.5,
+      inside: r.right <= document.documentElement.clientWidth,
+    }
+  })
+  expect(m.radius).toBeGreaterThanOrEqual(16)
+  expect(Math.abs(m.drawn - m.natural)).toBeLessThan(0.02)
+  expect(m.width).toBeLessThanOrEqual(m.naturalWidth)
+  expect(m.clear).toBe(true)
+  expect(m.inside).toBe(true)
+})
+
 test('no console errors on load (missing photos aside)', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (m) => {
