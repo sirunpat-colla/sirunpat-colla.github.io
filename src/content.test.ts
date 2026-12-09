@@ -182,6 +182,25 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
+  it('introduces the author by full name, not the nickname', () => {
+    const fullName = lang === 'en' ? 'Sirunpat Boonma' : 'สิรัญพัชร บุญมา'
+    expect(data.intro.startsWith(lang === 'en' ? `I'm ${fullName}` : `ผมชื่อ${fullName}`)).toBe(true)
+    expect(data.intro).not.toMatch(/\bFin\b|ฟิน/)
+  })
+
+  it('lists HTML and CSS as frontend skills that came from TableNow, which was written without a framework', () => {
+    for (const [id, name] of [['html', 'HTML'], ['css', 'CSS']]) {
+      const s = data.skills.find((x) => x.id === id)!
+      expect(s, id).toBeDefined()
+      expect(s.name).toBe(name)
+      expect(s.group).toBe('frontend')
+      expect(s.sources).toEqual(['tablenow'])
+      expect(s.usage?.tablenow, id).toBeDefined()
+    }
+    const stack = data.projects.find((p) => p.id === 'tablenow')!.stack
+    expect(stack).toEqual(['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'])
+  })
+
   it('does not name software engineering as a target (taken out for now)', () => {
     const target = `${data.role} ${data.openTo} ${data.intro}`
     expect(target).not.toMatch(/software|ซอฟต์แวร์/i)

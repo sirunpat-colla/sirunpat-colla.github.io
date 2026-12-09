@@ -56,7 +56,7 @@ export const dataTh: SiteData = {
   openTo: 'เปิดรับฝึกงานสาย DevOps และ Cyber Security',
   headline: 'ผมชอบมองระบบให้เห็นทั้งภาพ แล้วค่อยลงไปแก้ทีละจุด',
   intro:
-    'ผมชื่อฟิน อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ ผมเคยทำ SignLearn ที่มีการทดสอบอัตโนมัติกว่า 5,000 รายการ และในปี 2026 ทีมผมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award นอกจากนั้นผมสนใจ Cyber Security และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
+    'ผมชื่อสิรัญพัชร บุญมา อยากไปทาง DevOps เพราะชอบเห็นว่าชิ้นส่วนต่าง ๆ ต่อกันยังไง และชอบตอนที่แก้ปัญหาที่ต้นเหตุได้ ไม่ใช่แค่ปะผุ ผมเคยทำ SignLearn ที่มีการทดสอบอัตโนมัติกว่า 5,000 รายการ และในปี 2026 ทีมผมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award นอกจากนั้นผมสนใจ Cyber Security และกำลังหาที่ฝึกงานที่ได้ดูแลระบบจริง',
   highlights: ['การทดสอบอัตโนมัติกว่า 5,000 รายการ', 'เข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award'],
   contacts: [
     { label: 'อีเมล', href: 'mailto:sirunpatfn@gmail.com' },
@@ -97,7 +97,7 @@ export const dataTh: SiteData = {
       summary:
         'ระบบจองโต๊ะร้านอาหาร ลูกค้าเลือกโต๊ะจากผังร้านจริง เจ้าของร้านวาดผังและจัดการการจองเองได้ ระบบกันจองซ้ำช่วงเวลาเดียวกัน',
       highlights: ['ระบบกันจองซ้ำช่วงเวลาเดียวกัน'],
-      stack: ['PHP', 'MySQL', 'JavaScript'],
+      stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
       teamNote: 'งานทีมวิชา CPE204',
       links: [
         { label: 'โค้ดบน GitHub', href: 'https://github.com/sirunpat-colla/Project-TableNow' },
@@ -186,6 +186,20 @@ export const dataTh: SiteData = {
     { id: 'php', name: 'PHP', group: 'language', sources: ['tablenow'] },
     { id: 'sql', name: 'SQL', group: 'language', sources: ['tablenow', 'signlearn'] },
 
+    {
+      id: 'html',
+      name: 'HTML',
+      group: 'frontend',
+      sources: ['tablenow'],
+      usage: { tablenow: 'หน้าเว็บเป็น HTML ล้วน ไม่ใช้ framework' },
+    },
+    {
+      id: 'css',
+      name: 'CSS',
+      group: 'frontend',
+      sources: ['tablenow'],
+      usage: { tablenow: 'แยกไฟล์สไตล์ของแต่ละหน้า และมีเมนูสำหรับมือถือ' },
+    },
     {
       id: 'react',
       name: 'React',

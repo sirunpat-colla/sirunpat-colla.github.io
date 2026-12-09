@@ -54,7 +54,7 @@ export const dataEn: SiteData = {
   openTo: 'Open to DevOps and Cyber Security internships',
   headline: 'I like to see the whole system first, then fix it one piece at a time',
   intro:
-    "I'm Fin. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security, and I'm looking for an internship where I can look after a real system.",
+    "I'm Sirunpat Boonma. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security, and I'm looking for an internship where I can look after a real system.",
   highlights: ['more than 5,000 automated tests', 'Top 50 finalists at the OIC InsurTech Award'],
   contacts: [
     { label: 'Email', href: 'mailto:sirunpatfn@gmail.com' },
@@ -95,7 +95,7 @@ export const dataEn: SiteData = {
       summary:
         'A restaurant table-booking system. Customers pick a table from the restaurant’s real floor plan, owners draw the plan and manage bookings themselves, and the system prevents double bookings for the same time slot.',
       highlights: ['prevents double bookings'],
-      stack: ['PHP', 'MySQL', 'JavaScript'],
+      stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
       teamNote: 'Team project, course CPE204',
       links: [
         { label: 'Code on GitHub', href: 'https://github.com/sirunpat-colla/Project-TableNow' },
@@ -184,6 +184,20 @@ export const dataEn: SiteData = {
     { id: 'php', name: 'PHP', group: 'language', sources: ['tablenow'] },
     { id: 'sql', name: 'SQL', group: 'language', sources: ['tablenow', 'signlearn'] },
 
+    {
+      id: 'html',
+      name: 'HTML',
+      group: 'frontend',
+      sources: ['tablenow'],
+      usage: { tablenow: 'Plain HTML pages with no framework' },
+    },
+    {
+      id: 'css',
+      name: 'CSS',
+      group: 'frontend',
+      sources: ['tablenow'],
+      usage: { tablenow: 'A separate stylesheet for each page, and a mobile menu' },
+    },
     {
       id: 'react',
       name: 'React',
