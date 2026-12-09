@@ -97,7 +97,7 @@ function projects(data: SiteData, lang: Lang, role: Role): string {
       const bullets = cfg.bullets[id] ?? CV_TEXT[lang].bullets[id]
       const sub = [esc(p.stack.join(', ')), ...p.links.map(projectLink)].join(' · ')
       return `<div class="entry" data-project>
-  <div class="row"><h3>${esc(p.name)}</h3><span class="meta">${esc(p.teamNote)}</span></div>
+  <div class="row"><h3>${esc(CV_TEXT[lang].projectNames[id] ?? p.name)}</h3><span class="meta">${esc(p.teamNote)}</span></div>
   <p class="sub">${sub}</p>
   <ul class="points">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
 </div>`

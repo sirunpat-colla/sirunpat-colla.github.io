@@ -78,7 +78,7 @@ describe.each(sets.flatMap(([lang, data]) => ROLES.map((role) => [lang, role, da
 
     it('shows the projects this role picks, in its order, with team note and bullets', () => {
       const names = [...doc.querySelectorAll('[data-project] h3')].map((h) => h.textContent)
-      expect(names).toEqual(cfg.projects.map((id) => data.projects.find((p) => p.id === id)!.name))
+      expect(names).toEqual(cfg.projects.map((id) => CV_TEXT[lang].projectNames[id] ?? data.projects.find((p) => p.id === id)!.name))
       for (const id of cfg.projects) {
         const p = data.projects.find((x) => x.id === id)!
         expect(plain, id).toContain(p.teamNote)
@@ -151,6 +151,22 @@ describe.each(sets.flatMap(([lang, data]) => ROLES.map((role) => [lang, role, da
     })
   },
 )
+
+describe('CV wording', () => {
+  it('calls the portfolio project My Portfolio Web on the CV, in English and Thai', () => {
+    expect(CV_TEXT.en.projectNames['portfolio-site']).toBe('My Portfolio Web')
+    expect(CV_TEXT.th.projectNames['portfolio-site']).toBe('เว็บพอร์ตโฟลิโอของฉัน')
+    expect(renderCv(dataEn, 'en', 'devops', opts)).not.toContain('This website')
+  })
+
+  it('fills the Cybersecurity CV with the same five projects as the others, security work first', () => {
+    for (const lang of ['en', 'th'] as Lang[]) {
+      const p = CV_TEXT[lang].roles.cyber.projects
+      expect([...p].sort()).toEqual([...CV_TEXT[lang].roles.devops.projects].sort())
+      expect(p.slice(0, 2)).toEqual(['tablenow', 'signlearn'])
+    }
+  })
+})
 
 describe('CV options', () => {
   const render = (extra = {}) => parse(renderCv(dataEn, 'en', 'devops', { ...opts, ...extra }))

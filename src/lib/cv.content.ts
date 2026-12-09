@@ -34,6 +34,8 @@ export type CvText = {
   bullets: Record<string, string[]>
   /** One line per activity, in place of the site's longer summary. */
   activityLines: Record<string, string>
+  /** Project names the CV prints in place of the site's (the site card says "This website"). */
+  projectNames: Record<string, string>
   roles: Record<Role, RoleCv>
 }
 
@@ -103,9 +105,10 @@ export const CV_TEXT: Record<Lang, CvText> = {
       ],
       tendonix: ['Tracks recovery after knee surgery: measures the knee angle from the camera with pose detection (TensorFlow.js).'],
       'portfolio-site': [
-        'This portfolio: typed Thai and English data, tests that both versions state the same facts, accessibility checks, tested and deployed to GitHub Pages by GitHub Actions on every push.',
+        'My portfolio site: typed Thai and English data, tests that both versions state the same facts, accessibility checks, tested and deployed to GitHub Pages by GitHub Actions on every push.',
       ],
     },
+    projectNames: { 'portfolio-site': 'My Portfolio Web' },
     activityLines: {
       'oic-insurtech': 'Team TOK ROB LAK built CareFall AI, which estimates the risk of a fall from a camera.',
       'ctf-bootcamp': 'Attack and defense practice: Windows Registry forensics, ICMP traffic in Wireshark, SQL injection, an exposed .git folder found with ffuf.',
@@ -129,7 +132,7 @@ export const CV_TEXT: Record<Lang, CvText> = {
         subtitle: 'Computer Engineering Student · Cybersecurity',
         profile:
           'Year-3 Computer Engineering student looking for a Cyber Security internship. I practise attack and defense in a CTF bootcamp and a Cyber Security Camp (forensics, steganography, network traffic, web testing), and I build security into my own projects. My team reached the Top 50 finalists at the OIC InsurTech Award 2026.',
-        projects: ['tablenow', 'signlearn'],
+        projects: ['tablenow', 'signlearn', 'portfolio-site', 'ai-lucent', 'tendonix'],
         bullets: {
           tablenow: [
             'Table booking with double-booking prevention. Security: prepared statements against SQL injection, password hashing, XSS prevention and upload validation by file content.',
@@ -187,9 +190,10 @@ export const CV_TEXT: Record<Lang, CvText> = {
       ],
       tendonix: ['เว็บติดตามการฟื้นตัวหลังผ่าตัดเข่า วัดมุมเข่าจากกล้องด้วย pose detection (TensorFlow.js)'],
       'portfolio-site': [
-        'เว็บพอร์ตโฟลิโอนี้: ข้อมูลไทยและอังกฤษที่มีชนิดข้อมูลกำกับ เทสต์ตรวจว่าสองภาษาบอกข้อเท็จจริงตรงกัน ตรวจ accessibility และทดสอบกับ deploy ขึ้น GitHub Pages ด้วย GitHub Actions ทุกครั้งที่ push',
+        'เว็บพอร์ตโฟลิโอของฉัน: ข้อมูลไทยและอังกฤษที่มีชนิดข้อมูลกำกับ เทสต์ตรวจว่าสองภาษาบอกข้อเท็จจริงตรงกัน ตรวจ accessibility และทดสอบกับ deploy ขึ้น GitHub Pages ด้วย GitHub Actions ทุกครั้งที่ push',
       ],
     },
+    projectNames: { 'portfolio-site': 'เว็บพอร์ตโฟลิโอของฉัน' },
     activityLines: {
       'oic-insurtech': 'ทีม TOK ROB LAK สร้าง CareFall AI ประเมินความเสี่ยงการล้มจากกล้อง',
       'ctf-bootcamp': 'ฝึกทั้งฝั่งโจมตีและป้องกัน: วิเคราะห์ Windows Registry, ดูทราฟฟิก ICMP ด้วย Wireshark, ทดสอบ SQL injection, หาโฟลเดอร์ .git ที่เปิดทิ้งไว้ด้วย ffuf',
@@ -213,7 +217,7 @@ export const CV_TEXT: Record<Lang, CvText> = {
         subtitle: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ · Cybersecurity',
         profile:
           'นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 3 สนใจฝึกงานด้าน Cyber Security ฝึกทั้งฝั่งโจมตีและป้องกันในค่าย CTF และ Cyber Security Camp (forensics, steganography, ทราฟฟิกเครือข่าย, ทดสอบเว็บ) และใส่ความปลอดภัยเข้าไปในโปรเจกต์ของตัวเอง ทีมเข้ารอบ 50 ทีมสุดท้ายของ OIC InsurTech Award 2026',
-        projects: ['tablenow', 'signlearn'],
+        projects: ['tablenow', 'signlearn', 'portfolio-site', 'ai-lucent', 'tendonix'],
         bullets: {
           tablenow: [
             'ระบบจองโต๊ะที่ป้องกันการจองซ้ำ ด้านความปลอดภัย: prepared statement กัน SQL injection, แฮชรหัสผ่าน, ป้องกัน XSS และตรวจไฟล์อัปโหลดจากเนื้อไฟล์',
