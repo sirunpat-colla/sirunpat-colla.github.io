@@ -358,6 +358,52 @@ h1 {
   }
 }
 
+/* ---------- activities, learning, education ---------- */
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.activity h3,
+.education h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.activity p,
+.education p {
+  margin: 0 0 0.5rem;
+}
+
+.activity-result {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.learning-list {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40em;
+}
+
+.learning-list li {
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.education-meta {
+  color: var(--muted);
+}
+
+.cert-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
 /* ---------- contact ---------- */
 .contact-lead {
   margin: 0;
@@ -393,7 +439,8 @@ h1 {
   }
 
   .project-featured,
-  .project-rows {
+  .project-rows,
+  .activity-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
