@@ -122,7 +122,7 @@ export const dataEn: SiteData = {
         'A web app for tracking recovery after knee surgery. It uses the camera and pose detection to measure the knee angle, and offers physiotherapy programs split by recovery stage.',
       highlights: ['measure the knee angle'],
       stack: ['React', 'TensorFlow.js', 'Firebase'],
-      teamNote: 'Pair project (2 people), course CPE121',
+      teamNote: 'Team project (5 people), course CPE121',
       links: [{ label: 'Code on GitHub', href: 'https://github.com/nottoio555/Tendonix' }],
     },
     {

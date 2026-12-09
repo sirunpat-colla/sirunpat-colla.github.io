@@ -124,7 +124,7 @@ export const dataTh: SiteData = {
         'เว็บติดตามการฟื้นฟูหลังผ่าตัดเข่า ใช้กล้องวัดมุมเข่าด้วยการตรวจจับท่าทาง และมีโปรแกรมกายภาพบำบัดแบ่งตามระยะการฟื้นตัว',
       highlights: ['วัดมุมเข่าด้วยการตรวจจับท่าทาง'],
       stack: ['React', 'TensorFlow.js', 'Firebase'],
-      teamNote: 'งานคู่ 2 คน วิชา CPE121',
+      teamNote: 'งานกลุ่ม 5 คน วิชา CPE121',
       links: [{ label: 'โค้ดบน GitHub', href: 'https://github.com/nottoio555/Tendonix' }],
     },
     {

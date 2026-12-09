@@ -182,6 +182,13 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
+  it('describes Tendonix as a team project of 5 people, not a pair project', () => {
+    const note = data.projects.find((p) => p.id === 'tendonix')!.teamNote
+    expect(note).toContain('5')
+    expect(note).toContain('CPE121')
+    expect(note).not.toMatch(/pair|2 people|2 คน|คู่/i)
+  })
+
   it('introduces the author by full name, not the nickname', () => {
     const fullName = lang === 'en' ? 'Sirunpat Boonma' : 'สิรัญพัชร บุญมา'
     expect(data.intro.startsWith(lang === 'en' ? `I'm ${fullName}` : `ผมชื่อ${fullName}`)).toBe(true)
