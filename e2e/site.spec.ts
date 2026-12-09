@@ -127,6 +127,14 @@ test('missing photos show the waiting box instead of a broken image', async ({ p
   expect(broken).toBe(0)
 })
 
+test('the portrait photo loads and shows in the hero', async ({ page }) => {
+  await page.goto('/')
+  const portrait = page.getByRole('img', { name: 'Photo of Fin' })
+  await expect(portrait).toBeVisible()
+  const natural = await portrait.evaluate((i: HTMLImageElement) => i.naturalWidth)
+  expect(natural).toBeGreaterThan(0)
+})
+
 test('no console errors on load (missing photos aside)', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (m) => {
