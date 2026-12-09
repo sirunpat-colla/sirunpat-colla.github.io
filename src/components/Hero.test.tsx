@@ -91,10 +91,10 @@ describe('Hero language toggle', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 
-  it('translates the navigation and the resume placeholder', () => {
+  it('translates the navigation and the resume button', () => {
     render(<Hero data={dataEn} />)
     expect(screen.getByRole('link', { name: 'Skills' })).toHaveAttribute('href', '#skills')
-    expect(screen.getByText(/coming soon/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('href', 'resume/Sirunpat-Boonma-Resume-EN.pdf')
     expect(screen.getByAltText(/photo of Fin/i)).toBeInTheDocument()
   })
 })

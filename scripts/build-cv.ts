@@ -1,12 +1,12 @@
 // Builds the CVs and the one neutral Resume (sidebar layout, with portrait) as PDFs from the same data the website uses: three directions
 // (DevOps, Cybersecurity, Software Engineer) in English and Thai.
-//   npm run cv                                  -> writes ../resume/<Direction>/*.pdf and ../resume/Resume/*.pdf
+//   npm run cv                                  -> writes ../resume/<Direction>/*.pdf and ../resume/Resume/*.pdf (also copied to public/resume/ for the website, without phone)
 //   npm run cv -- --photo public/images/fin.jpg  -> the Thai CVs get the photo (add --photo-all for English too)
 //   npm run cv -- --out ../resume
 // Phone and address are not on the website, so they come from scripts/cv.private.json
 // (git-ignored; copy cv.private.example.json). Runs under plain Node (type stripping)
 // and prints with the Chromium that Playwright already installed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
@@ -85,17 +85,19 @@ try {
       await printPdf(html, join(dir, file), `${ROLE_FOLDER[role]}/${file}`)
     }
   }
-  // The one neutral resume, with the portrait, in both languages.
+  // The one neutral resume, with the portrait, in both languages. It is public (the website links it),
+  // so it has no phone number; the CVs are the ones sent to companies and carry the phone.
   for (const [lang, data] of [['en', dataEn], ['th', dataTh]] as const) {
     const html = renderResume(data, lang, {
       siteUrl: 'https://sirunpat-colla.github.io',
-      phone: priv.phone,
       location: priv.location?.[lang],
       photoSrc: portrait,
       fontCss,
     })
     const file = `Sirunpat-Boonma-Resume-${lang.toUpperCase()}.pdf`
     await printPdf(html, join(out, 'Resume', file), `Resume/${file}`)
+    mkdirSync(join(root, 'public/resume'), { recursive: true })
+    copyFileSync(join(out, 'Resume', file), join(root, 'public/resume', file))
   }
 } finally {
   await browser.close()

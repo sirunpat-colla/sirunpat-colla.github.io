@@ -189,6 +189,18 @@ test('SignLearn text wraps around the screenshot: beside it while a line would t
   expect(m.belowRight).toBeGreaterThan(m.imgLeft)
 })
 
+test('the Resume button links a real PDF in each language', async ({ page, request }) => {
+  await page.goto('/')
+  const en = page.getByRole('link', { name: 'Download Resume' })
+  await expect(en).toHaveAttribute('href', 'resume/Sirunpat-Boonma-Resume-EN.pdf')
+  const res = await request.get('/resume/Sirunpat-Boonma-Resume-EN.pdf')
+  expect(res.ok()).toBe(true)
+  expect(res.headers()['content-type']).toContain('pdf')
+  await page.getByRole('button', { name: 'ไทย' }).click()
+  await expect(page.locator('a.hero-resume')).toHaveAttribute('href', 'resume/Sirunpat-Boonma-Resume-TH.pdf')
+  expect((await request.get('/resume/Sirunpat-Boonma-Resume-TH.pdf')).ok()).toBe(true)
+})
+
 test('no console errors on load (missing photos aside)', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (m) => {

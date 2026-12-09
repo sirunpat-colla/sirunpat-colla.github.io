@@ -225,6 +225,16 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
   })
 })
 
+describe('the Resume button', () => {
+  it.each([
+    ['en', 'resume/Sirunpat-Boonma-Resume-EN.pdf'],
+    ['th', 'resume/Sirunpat-Boonma-Resume-TH.pdf'],
+  ] as const)('links the %s resume, and the file is shipped in public/', (lang, href) => {
+    expect(content[lang].resumeHref).toBe(href)
+    expect(existsSync(join(__dirname, '..', 'public', href))).toBe(true)
+  })
+})
+
 describe('English and Thai carry the same facts', () => {
   const en = content.en
   const th = content.th
@@ -259,7 +269,6 @@ describe('English and Thai carry the same facts', () => {
       contacts: d.contacts.map((c) => c.href),
       highlights: d.highlights.length,
       role: d.role,
-      resume: d.resumeHref,
       gpax: d.education.gpax,
       certs: d.certificates.map((c) => c.href),
       activityCerts: d.activities.map((a) => [a.id, a.certificate]),

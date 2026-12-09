@@ -56,6 +56,7 @@ export const dataEn: SiteData = {
   intro:
     "I'm Sirunpat Boonma. I want to go into DevOps because I like seeing how the pieces of a system fit together, and I like fixing a problem at its root instead of patching over it. I worked on SignLearn, a platform backed by more than 5,000 automated tests, and in 2026 my team reached the Top 50 finalists at the OIC InsurTech Award. I'm also interested in Cyber Security, and I'm looking for an internship where I can look after a real system.",
   highlights: ['more than 5,000 automated tests', 'Top 50 finalists at the OIC InsurTech Award'],
+  resumeHref: 'resume/Sirunpat-Boonma-Resume-EN.pdf',
   contacts: [
     { label: 'Email', href: 'mailto:sirunpatfn@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/sirunpat-colla' },
