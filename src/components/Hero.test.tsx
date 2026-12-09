@@ -127,7 +127,7 @@ describe('Contact', () => {
     })
     expect(rows[1]).toHaveTextContent('github.com/sirunpat-colla')
     expect(rows[1].textContent).not.toContain('https://')
-    expect(rows[2]).toHaveTextContent('linkedin.com/in/sirunpat-boonma-97060b454')
+    expect(rows[2]).toHaveTextContent('linkedin.com/in/sirunpat-boonma')
   })
 
   it('copies the email address and says so, then goes back to the normal label', async () => {

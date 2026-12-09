@@ -61,7 +61,7 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     const hrefs = data.contacts.map((c) => c.href)
     expect(hrefs).toContain('mailto:sirunpatfn@gmail.com')
     expect(hrefs).toContain('https://github.com/sirunpat-colla')
-    expect(hrefs).toContain('https://www.linkedin.com/in/sirunpat-boonma-97060b454/')
+    expect(hrefs).toContain('https://www.linkedin.com/in/sirunpat-boonma/')
     expect(hrefs.some((h) => h.startsWith('tel:'))).toBe(false)
   })
 

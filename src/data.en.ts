@@ -62,7 +62,7 @@ export const dataEn: SiteData = {
     { label: 'GitHub', href: 'https://github.com/sirunpat-colla' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/sirunpat-boonma-97060b454/',
+      href: 'https://www.linkedin.com/in/sirunpat-boonma/',
     },
   ],
   projects: [
