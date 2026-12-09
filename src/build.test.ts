@@ -1,4 +1,5 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { execSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build } from 'vite'
@@ -23,5 +24,11 @@ describe('production build', () => {
     for (const ref of refs.filter((r) => r.startsWith('./'))) {
       expect(existsSync(join(outDir, ref)), `${ref} should exist in the build`).toBe(true)
     }
+
+    // The footer stamp is filled in at build time from git, not typed by hand.
+    const commit = execSync('git rev-parse --short HEAD').toString().trim()
+    const scripts = readdirSync(join(outDir, 'assets')).filter((f) => f.endsWith('.js'))
+    const bundle = scripts.map((f) => readFileSync(join(outDir, 'assets', f), 'utf8')).join('\n')
+    expect(bundle, 'built bundle should carry the commit it was built from').toContain(commit)
   }, 60_000)
 })

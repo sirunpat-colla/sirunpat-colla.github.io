@@ -206,7 +206,7 @@ test('hero: the name is the h1 and the two key phrases are highlighted', async (
 test('projects and activities carry highlighted phrases, and the hero no longer names software engineering', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await expect(page.locator('#projects mark')).toHaveCount(6)
+  await expect(page.locator('#projects mark')).toHaveCount(7)
   await expect(page.locator('#activities mark')).toHaveCount(3)
   await expect(page.locator('#projects mark').first()).toHaveText('deaf and hard-of-hearing viewers')
   await expect(page.locator('.hero-role')).toHaveText('DevOps · Cyber Security')
@@ -235,4 +235,41 @@ test('certificate links open the real files in a new tab', async ({ page, contex
   const opened = await popup
   expect(opened.url()).toContain('certs/cyber-security-camp-2026.jpg')
   expect(page.url()).not.toContain('certs/')
+})
+
+test('this website is listed as a project, laid out two by two', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const rows = page.locator('#projects .project-row')
+  await expect(rows).toHaveCount(4)
+  await expect(page.getByRole('heading', { level: 3, name: 'This website' })).toBeVisible()
+  const box = async (i: number) => (await rows.nth(i).boundingBox())!
+  const [a, b, c] = [await box(0), await box(1), await box(2)]
+  expect(b.x).toBeGreaterThan(a.x + 50) // second card sits beside the first
+  expect(Math.abs(c.x - a.x)).toBeLessThan(2) // third card starts the next row
+  expect(c.y).toBeGreaterThan(a.y + 50)
+})
+
+test('the result stamp and the typed git log line appear', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('.stamp')).toHaveText('Top 50 Finalist (Aug 2026)')
+  const stamp = page.locator('.build-stamp')
+  await stamp.scrollIntoViewIfNeeded()
+  await expect(stamp).toHaveText(/^\$ git log -1 --oneline [0-9a-f]{7,} .+ \(\d{4}-\d{2}-\d{2}\)$/)
+  const box = await stamp.boundingBox()
+  expect(box!.width).toBeGreaterThan(100)
+})
+
+
+test('with motion allowed, the git log line is hidden until seen, then types itself out', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const stamp = page.locator('.build-stamp')
+  await expect(stamp).not.toHaveClass(/is-in/)
+  await expect(stamp).toHaveCSS('clip-path', 'inset(0px 100% 0px 0px)')
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(stamp).toHaveClass(/is-in/)
+  // Typing finished: nothing is clipped any more (browsers print the end value in different forms).
+  await expect(stamp).toHaveCSS('clip-path', /^inset\(0px( 0%)?( 0px)*\)$/, { timeout: 6000 })
 })

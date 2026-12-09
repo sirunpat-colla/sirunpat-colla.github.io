@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Activities } from './components/Activities'
+import { BuildStamp } from './components/BuildStamp'
 import { Contact } from './components/Contact'
 import { Education } from './components/Education'
 import { Hero } from './components/Hero'
@@ -43,7 +44,10 @@ export default function App() {
         <Education data={data} />
         <Contact data={data} />
       </main>
-      <footer className="footer">{data.ui.footer}</footer>
+      <footer className="footer">
+        <p>{data.ui.footer}</p>
+        <BuildStamp />
+      </footer>
     </>
   )
 }

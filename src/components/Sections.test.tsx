@@ -109,3 +109,14 @@ describe.each([
     expect(within(screen.getByRole('list', { name: d.ui.certificatesLabel })).queryAllByRole('link')).toEqual([])
   })
 })
+
+describe.each([
+  ['th', data],
+  ['en', dataEn],
+] as const)('Result stamp (%s)', (_lang, d) => {
+  it('puts the finalist result on a stamp and gives no other activity one', () => {
+    render(<Activities data={d} />)
+    const stamps = [...document.querySelectorAll('.activity-result.stamp')]
+    expect(stamps.map((s) => s.textContent)).toEqual([d.activities.find((a) => a.id === 'oic-insurtech')!.result])
+  })
+})

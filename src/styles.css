@@ -203,10 +203,13 @@ mark {
 }
 
 .section-title {
+  position: relative;
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: baseline;
   gap: 1rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.75rem;
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -216,6 +219,18 @@ mark {
   color: var(--accent);
   font-size: 1.5em;
   min-width: 2ch;
+}
+
+/* A pen-drawn wavy underline under each section title. */
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.55rem;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4Q4 0 8 4T16 4' fill='none' stroke='%23e2431f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center;
 }
 
 /* ---------- projects ---------- */
@@ -254,8 +269,8 @@ mark {
 
 .project-rows {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
 }
 
 .project-row {
@@ -514,6 +529,52 @@ mark {
   font-weight: 700;
 }
 
+/* A rubber stamp: double border, a little crooked, like it was pressed by hand. */
+.stamp {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border: 2px solid var(--accent-ink);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--accent-ink);
+  letter-spacing: 0.03em;
+  rotate: -2.5deg;
+}
+
+/* Cards are pinned slightly crooked and straighten up when you reach for them.
+   The individual rotate property is used so entrance animations (which set
+   transform) cannot cancel the tilt. */
+.project-row:nth-child(4n + 1) {
+  --tilt: -0.5deg;
+}
+.project-row:nth-child(4n + 2) {
+  --tilt: 0.4deg;
+}
+.project-row:nth-child(4n + 3) {
+  --tilt: 0.3deg;
+}
+.project-row:nth-child(4n + 4) {
+  --tilt: -0.4deg;
+}
+.activity:nth-child(3n + 1) {
+  --tilt: -0.4deg;
+}
+.activity:nth-child(3n + 2) {
+  --tilt: 0.5deg;
+}
+.activity:nth-child(3n + 3) {
+  --tilt: -0.3deg;
+}
+.project-row,
+.activity {
+  rotate: var(--tilt, 0deg);
+}
+.project-row:hover,
+.project-row:focus-within,
+.activity:hover,
+.activity:focus-within {
+  rotate: 0deg;
+}
+
 .education-meta {
   color: var(--muted);
 }
@@ -639,6 +700,32 @@ mark {
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+.footer p {
+  margin: 0 0 0.75rem;
+}
+
+/* The last commit as a terminal would print it. */
+.build-stamp {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: rgb(22 22 22 / 0.05);
+  color: var(--ink);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.build-stamp::after {
+  content: '';
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 0.25ch;
+  vertical-align: text-bottom;
+  background: var(--ink);
+}
 @media (max-width: 760px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -756,6 +843,38 @@ mark {
   }
 }
 
+@keyframes thunk {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -9deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: -2.5deg;
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes progress {
   from {
     transform: scaleX(0);
@@ -773,7 +892,7 @@ mark {
    durations, so these become instant changes rather than movement. */
 .project-row,
 .activity {
-  transition: transform 0.25s ease-out, border-color 0.25s;
+  transition: transform 0.25s ease-out, rotate 0.3s ease-out, border-color 0.25s;
 }
 
 .project-row:hover {
@@ -906,6 +1025,33 @@ mark {
     animation: rise 0.5s ease-out both;
     animation-delay: calc(var(--i, 0) * 35ms + 200ms);
   }
+
+  /* The underline is drawn after the heading arrives. */
+  .js .reveal:not(.is-in) .section-title::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .reveal.is-in .section-title::after {
+    animation: wipe 0.8s 0.35s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  }
+
+  /* The result is stamped onto the card once it is seen. */
+  .js .reveal:not(.is-in) .stamp {
+    opacity: 0;
+  }
+  .reveal.is-in .stamp {
+    animation: thunk 0.45s 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  /* The git log line types itself out, then the cursor blinks. */
+  .js .build-stamp:not(.is-in) {
+    clip-path: inset(0 100% 0 0);
+  }
+  .build-stamp.is-in {
+    animation: type calc(var(--len) * 22ms) steps(var(--len)) both;
+  }
+  .build-stamp::after {
+    animation: blink 1s steps(1) infinite;
+  }
 }
 
 @supports (animation-timeline: scroll()) {
@@ -936,5 +1082,6 @@ mark {
   *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

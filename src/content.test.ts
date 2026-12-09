@@ -123,6 +123,21 @@ describe.each(langs)('site data (%s) pinned to the spec', (lang) => {
     }
   })
 
+  it('lists this website as a solo project that names the AI agent and claims no CI', () => {
+    const p = data.projects.find((x) => x.id === 'portfolio-site')!
+    expect(p).toBeDefined()
+    expect(p.featured).toBeFalsy()
+    expect(p.stack).toEqual(['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright'])
+    expect(p.summary).toContain('Claude Code')
+    expect(p.stack.join(' ')).not.toMatch(/actions|ci\/cd/i)
+  })
+
+  it('ties the skills used to build the site to this website', () => {
+    for (const id of ['typescript', 'react', 'vite', 'vitest', 'playwright']) {
+      expect(data.skills.find((s) => s.id === id)!.sources, id).toContain('portfolio-site')
+    }
+  })
+
   it('points every certificate link at a file that exists, by a relative path', () => {
     const hrefs = [
       ...data.activities.map((a) => a.certificate),

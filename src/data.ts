@@ -122,6 +122,17 @@ export const dataTh: SiteData = {
       teamNote: 'งานคู่ 2 คน วิชา CPE121',
       links: [{ label: 'โค้ดบน GitHub', href: 'https://github.com/nottoio555/Tendonix' }],
     },
+    {
+      id: 'portfolio-site',
+      kind: 'project',
+      name: 'เว็บพอร์ตโฟลิโอนี้',
+      summary:
+        'เว็บที่คุณกำลังอ่านอยู่ ข้อความทั้งหมดเก็บเป็นไฟล์ข้อมูลที่มีชนิดข้อมูลกำกับ ทั้งภาษาไทยและอังกฤษ และมีเทสต์ตรวจว่าสองภาษาบอกข้อเท็จจริงตรงกัน เทสต์บนเบราว์เซอร์รวมการตรวจ accessibility ใช้ด้วยคีย์บอร์ดได้ และรองรับคนที่ปิดแอนิเมชัน โค้ดเขียนร่วมกับ AI agent (Claude Code) ภายใต้การกำกับของผม',
+      highlights: ['เทสต์ตรวจว่าสองภาษาบอกข้อเท็จจริงตรงกัน'],
+      stack: ['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright'],
+      teamNote: 'งานเดี่ยว',
+      links: [],
+    },
   ],
   activities: [
     {
@@ -159,16 +170,16 @@ export const dataTh: SiteData = {
   ],
   skills: [
     { id: 'python', name: 'Python', group: 'language', sources: ['ai-lucent'] },
-    { id: 'typescript', name: 'TypeScript', group: 'language', sources: ['signlearn'] },
+    { id: 'typescript', name: 'TypeScript', group: 'language', sources: ['signlearn', 'portfolio-site'] },
     { id: 'javascript', name: 'JavaScript', group: 'language', sources: ['tendonix', 'tablenow'] },
     { id: 'php', name: 'PHP', group: 'language', sources: ['tablenow'] },
     { id: 'sql', name: 'SQL', group: 'language', sources: ['tablenow', 'signlearn'] },
 
-    { id: 'react', name: 'React', group: 'frontend', sources: ['tendonix', 'signlearn'] },
+    { id: 'react', name: 'React', group: 'frontend', sources: ['tendonix', 'signlearn', 'portfolio-site'] },
     { id: 'nextjs', name: 'Next.js', group: 'frontend', sources: ['signlearn'] },
     { id: 'tailwind', name: 'Tailwind CSS', group: 'frontend', sources: ['signlearn'] },
     { id: 'threejs', name: 'three.js', group: 'frontend', sources: ['signlearn'] },
-    { id: 'vite', name: 'Vite', group: 'frontend', sources: ['tendonix'] },
+    { id: 'vite', name: 'Vite', group: 'frontend', sources: ['tendonix', 'portfolio-site'] },
 
     { id: 'express', name: 'Node.js + Express', group: 'backend', sources: ['signlearn'] },
     { id: 'fastapi', name: 'FastAPI', group: 'backend', sources: ['ai-lucent'] },
@@ -226,8 +237,8 @@ export const dataTh: SiteData = {
     },
     { id: 'llm-whisper', name: 'LLM agents + Whisper', group: 'ai', sources: ['signlearn'] },
 
-    { id: 'vitest', name: 'Vitest', group: 'testing', sources: ['signlearn'] },
-    { id: 'playwright', name: 'Playwright + axe', group: 'testing', sources: ['signlearn'] },
+    { id: 'vitest', name: 'Vitest', group: 'testing', sources: ['signlearn', 'portfolio-site'] },
+    { id: 'playwright', name: 'Playwright + axe', group: 'testing', sources: ['signlearn', 'portfolio-site'] },
     { id: 'eslint', name: 'ESLint + Prettier', group: 'testing', sources: ['signlearn'] },
 
     { id: 'linux', name: 'Linux', group: 'devops', sources: [], selfTaught: true },

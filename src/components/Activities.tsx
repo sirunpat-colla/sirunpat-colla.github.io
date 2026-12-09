@@ -12,7 +12,7 @@ export function Activities({ data }: { data: SiteData }) {
         {data.activities.map((a, i) => (
           <li key={a.id} className="activity" style={{ '--i': i } as CSSProperties}>
             <h3>{a.name}</h3>
-            {a.result && <p className="activity-result">{a.result}</p>}
+            {a.result && <p className="activity-result stamp">{a.result}</p>}
             <p>
               <Highlighted text={a.summary} phrases={a.highlights} />
             </p>
